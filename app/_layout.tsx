@@ -3,6 +3,15 @@ import { Stack }                      from 'expo-router';
 import { StatusBar }                  from 'expo-status-bar';
 import { useEffect, useState }        from 'react';
 import { SafeAreaProvider }           from 'react-native-safe-area-context';
+import * as SplashScreen              from 'expo-splash-screen';
+
+import {
+  useFonts,
+  BarlowCondensed_400Regular,
+  BarlowCondensed_500Medium,
+  BarlowCondensed_600SemiBold,
+  BarlowCondensed_700Bold,
+} from '@expo-google-fonts/barlow-condensed';
 
 import {
   hydrateAuthToken,
@@ -10,9 +19,18 @@ import {
   queryClient,
   queryPersister,
   subscribeFocusManager,
-} from '../src/shared/api';
+} from '@/shared/api';
+
+void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    BarlowCondensed_400Regular,
+    BarlowCondensed_500Medium,
+    BarlowCondensed_600SemiBold,
+    BarlowCondensed_700Bold,
+  });
+
   const [isAuthReady, setIsAuthReady] = useState(false);
 
   useEffect(() => {
@@ -25,7 +43,13 @@ export default function RootLayout() {
     return subscribeFocusManager();
   }, []);
 
-  if (!isAuthReady) {
+  useEffect(() => {
+    if ((fontsLoaded || fontError) && isAuthReady) {
+      SplashScreen.hideAsync();
+    }
+  }, [isAuthReady, fontsLoaded, fontError]);
+
+  if (!isAuthReady || (!fontsLoaded && !fontError)) {
     return null;
   }
 
