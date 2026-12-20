@@ -1,8 +1,16 @@
-> **IMPORTANT:** Before doing any task, you MUST read and follow the global project guidelines located at `../AGENTS.md`.
-
 # Mobile App Instructions (`mobile/`)
 
-> **Rule:** The user's direct prompt overrides these instructions. Update this file whenever new libraries, architectural patterns, or implemented features are added to `mobile/`.
+> **Rule:** The user's direct prompt is always the highest source of truth, followed by these `AGENTS.md` instructions.
+
+## Project Overview
+
+This is a **standalone repository** for the cross-platform mobile client (mobile) of a monobrand clothing & fashion e-commerce application (Sinsay-like) built for Android and iOS.
+- **Backend Integration**: Works with a **separate backend repository** (ASP.NET Core Web API, Entity Framework Core, PostgreSQL), which is the **single source of truth (contract owner)** for all DTOs, business rules, and Swagger/OpenAPI specifications.
+
+## Living Documentation Rules
+
+- **Self-Updating Documentation:** AI agents are encouraged and expected to update this `AGENTS.md` whenever architectural decisions change, new libraries/integrations are introduced, or important conventions are established.
+- **Tracking Implemented Features:** Do not list planned or hypothetical features as completed. Whenever a feature or module is implemented, document its actual behavior, domain rules, and folder structure inside the **Implemented Features Log** below.
 
 ## Tech Stack & Core Libraries
 
@@ -15,6 +23,7 @@
 
 ## Architecture & Directory Structure
 
+- **Separation of Concerns:** Keep business logic, validation, calculations, and state transitions strictly on the backend (`api/`). The mobile app focuses exclusively on UI/UX, client state, caching, and API consumption.
 - **Thin Routing (`app/`):** Keep Expo Router screens thin — they should primarily compose components from `src/features/` and handle route parameters.
 - **Shared Layer (`src/shared/`):** Place cross-cutting and reusable building blocks here:
   - `src/shared/api/` — Base `openapi-fetch` client, auth/localization middleware, `$api` query client, query persister, and auto-generated `schema.d.ts`.
@@ -22,14 +31,14 @@
   - `src/shared/components/` — Reusable UI primitives (buttons, inputs, modals, loaders).
   - `src/shared/hooks/` — Global utility hooks (e.g., `useDebounce`, `useNetworkStatus`).
   - `src/shared/utils/` — Formatters (e.g., `UAH` currency formatting, dates) and helpers.
-- **Feature Modules (`src/features/<feature-name>/`):** Keep domain-specific logic, feature components, feature hooks, and local state isolated per feature module to avoid merge conflicts. Features may import from `src/shared/`, but should avoid tight cross-imports between different features.
+- **Feature Modules (`src/features/<feature-name>/`):** Keep domain-specific logic, feature components, feature hooks, and local state strictly isolated per feature module to avoid merge conflicts. Features may import from `src/shared/`, but should avoid tight cross-imports between different features.
 
 ## API Contract & Data Rules
 
-- **Auto-Generated Types:** Do not manually write TypeScript interfaces for backend DTOs. Regenerate `src/shared/api/schema.d.ts` from the backend Swagger/OpenAPI spec whenever API contracts change.
-- **Naming Conventions:** Backend JSON uses `camelCase` by default — use generated types directly without manual case mappers.
-- **Error Handling:** Parse standard `ProblemDetails` (RFC 7807) error responses from `$api` queries/mutations to display user-friendly validation and domain error messages.
-- **Localization & Currency:** Default to Ukrainian (`uk-UA`) and `UAH` (₴). Keep UI strings organized and avoid hardcoding currency symbols inside logic.
+- **Backend as Contract Owner:** Backend DTOs and Swagger/OpenAPI specifications in `api/` define all data structures. Do not manually write TypeScript interfaces for backend DTOs. Regenerate `src/shared/api/schema.d.ts` from the backend Swagger/OpenAPI spec whenever API contracts change.
+- **Naming Conventions:** ASP.NET endpoints serialize JSON in `camelCase` by default — use generated types directly without manual case mappers.
+- **Error Handling:** Backend returns standard `ProblemDetails` (RFC 7807) for validation and domain errors. Parse these error responses from `$api` queries/mutations consistently to display user-friendly messages.
+- **Localization & Currency:** Default UI language is Ukrainian (`uk-UA`), and default currency is `UAH` (₴). Keep UI strings organized and never hardcode UI strings or currency symbols inside logic.
 
 ## Code Style & Formatting
 
@@ -37,6 +46,12 @@
   - Separate multiline imports from other imports with blank lines.
   - Group single-line imports together and align their `from` keywords vertically in a column when adjacent. Separating single-line imports into distinct logical groups with blank lines is allowed when it improves readability.
 - **Styles:** When a file grows large, extract its styles into a separate styles file (e.g., `*.styles.ts`) alongside the component/screen.
+- **Commit Messages:** Follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`). If a commit includes multiple or large changes, leave a blank line after the subject header and list the key changes as bullet points (`- ...`).
+
+## Development Workflow
+
+- **Running Mobile:** Navigate to `mobile/` and run `pnpm start` (or `pnpm expo start`).
+- **Local Networking:** Never use `localhost` to reach the ASP.NET API from a physical device or Android emulator. Use the machine's LAN IP (`http://192.168.x.x:<port>`) or `10.0.2.2` (Android Emulator) configured via `EXPO_PUBLIC_API_URL` in `mobile/.env`.
 
 ## Implemented Features Log
 
