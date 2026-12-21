@@ -7,11 +7,11 @@ import * as SplashScreen              from 'expo-splash-screen';
 
 import {
   useFonts,
-  BarlowCondensed_400Regular,
-  BarlowCondensed_500Medium,
-  BarlowCondensed_600SemiBold,
-  BarlowCondensed_700Bold,
-} from '@expo-google-fonts/barlow-condensed';
+  Antonio_400Regular,
+  Antonio_500Medium,
+  Antonio_600SemiBold,
+  Antonio_700Bold,
+} from '@expo-google-fonts/antonio';
 
 import {
   hydrateAuthToken,
@@ -25,10 +25,10 @@ void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
-    BarlowCondensed_400Regular,
-    BarlowCondensed_500Medium,
-    BarlowCondensed_600SemiBold,
-    BarlowCondensed_700Bold,
+    Antonio_400Regular,
+    Antonio_500Medium,
+    Antonio_600SemiBold,
+    Antonio_700Bold,
   });
 
   const [isAuthReady, setIsAuthReady] = useState(false);
