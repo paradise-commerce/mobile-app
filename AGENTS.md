@@ -2,6 +2,12 @@
 
 > **Rule:** The user's direct prompt is always the highest source of truth, followed by these `AGENTS.md` instructions.
 
+## AI Execution & Token Optimization Workflow
+
+- **Plan Before Coding:** Before creating or modifying any feature module (`Features/<FeatureName>/`), always begin with a concise text plan. List the files to be created or changed (`Entities/`, `Dtos/`, `Services/`, `Controllers/`, `<FeatureName>Module.cs`, migrations) with a single-line summary of each file's responsibility. **Do not generate code until the user explicitly approves the plan.**
+- **Single-Pass Generation:** Once the plan is approved, generate all planned files, register the module, and update `AGENTS.md` in a single continuous execution cycle without mid-task pauses.
+- **Concise Completion Summary:** After generating the code, output only a brief bulleted list of created/modified files and key reminders (e.g., pending EF Core migration commands). Do not write line-by-line code explanations unless explicitly requested.
+
 ## Project Overview
 
 This is a **standalone repository** for the cross-platform mobile client (mobile) of a monobrand clothing & fashion e-commerce application (Sinsay-like) built for Android and iOS.
