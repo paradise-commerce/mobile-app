@@ -1,3 +1,4 @@
+
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack }                      from 'expo-router';
 import { StatusBar }                  from 'expo-status-bar';
@@ -21,6 +22,11 @@ import {
   subscribeFocusManager,
 } from '@/shared/api';
 
+import {
+  isOnboardingCompleted,
+  subscribeOnboarding,
+} from '@/features/onboarding';
+
 void SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -33,6 +39,9 @@ export default function RootLayout() {
 
   const [isAuthReady, setIsAuthReady] = useState(false);
 
+  const [onboardingCompleted, setOnboardingCompleted] =
+    useState<boolean | null>(null);
+
   useEffect(() => {
     hydrateAuthToken().finally(() => {
       setIsAuthReady(true);
@@ -44,12 +53,44 @@ export default function RootLayout() {
   }, []);
 
   useEffect(() => {
-    if ((fontsLoaded || fontError) && isAuthReady) {
-      SplashScreen.hideAsync();
-    }
-  }, [isAuthReady, fontsLoaded, fontError]);
+    let active = true;
 
-  if (!isAuthReady || (!fontsLoaded && !fontError)) {
+    const unsubscribe = subscribeOnboarding((completed) => {
+      if (active) {
+        setOnboardingCompleted(completed);
+      }
+    });
+
+    isOnboardingCompleted()
+      .then((completed) => {
+        if (active) {
+          setOnboardingCompleted(completed);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setOnboardingCompleted(false);
+        }
+      });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, []);
+
+  const isReady =
+    isAuthReady &&
+    (fontsLoaded || !!fontError) &&
+    onboardingCompleted !== null;
+
+  useEffect(() => {
+    if (isReady) {
+      void SplashScreen.hideAsync();
+    }
+  }, [isReady]);
+
+  if (!isReady) {
     return null;
   }
 
@@ -63,11 +104,26 @@ export default function RootLayout() {
           buster: '1.0.0',
         }}
       >
+        <StatusBar
+          style={onboardingCompleted ? 'auto' : 'light'}
+        />
+
         <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Screen name="(tabs)" />
-          <Stack.Screen name="+not-found" />
+          <Stack.Protected guard={onboardingCompleted === false}>
+            <Stack.Screen
+              name="onboarding"
+              options={{
+                gestureEnabled: false,
+                animation: 'none',
+              }}
+            />
+          </Stack.Protected>
+
+          <Stack.Protected guard={onboardingCompleted === true}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="+not-found" />
+          </Stack.Protected>
         </Stack>
-        <StatusBar style="auto" />
       </PersistQueryClientProvider>
     </SafeAreaProvider>
   );
