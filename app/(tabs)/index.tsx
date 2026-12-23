@@ -1,24 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
-
-import { colors } from '@/shared/theme';
+import { HomePage } from '@/features/home';
 
 export default function HomeScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Головна</Text>
-    </View>
-  );
+  return <HomePage />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.warmCream,
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '600',
-  },
-});
