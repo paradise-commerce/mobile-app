@@ -1,6 +1,6 @@
 import type { Tabs }                          from 'expo-router';
 import type { ComponentProps, ComponentType } from 'react';
-import { Pressable, StyleSheet, View }        from 'react-native';
+import { Pressable, View }                    from 'react-native';
 import { colors }                             from '@/shared/theme';
 
 import {
@@ -10,13 +10,16 @@ import {
   ProfileIcon,
   SearchIcon,
   type TabBarIconProps,
-} from './TabBarIcons';
+} from '@/shared/ui/icons';
+
+import {
+  ICON_SIZE,
+  ICON_STROKE_WIDTH,
+  styles,
+  TAB_BAR_HEIGHT,
+} from './TabBar.styles';
 
 export type TabBarProps = Parameters<NonNullable<ComponentProps<typeof Tabs>['tabBar']>>[0];
-
-const TAB_BAR_HEIGHT = 65;
-const ICON_SIZE = 32;
-const ICON_STROKE_WIDTH = 2;
 
 const TAB_CONFIG: Record<
   string,
@@ -107,23 +110,3 @@ export function TabBar({
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-around',
-    backgroundColor: colors.deepBlack,
-    borderTopLeftRadius: 12,
-    borderTopRightRadius: 12,
-  },
-  tabItem: {
-    flex: 1,
-    height: TAB_BAR_HEIGHT,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tabItemPressed: {
-    opacity: 0.7,
-  },
-});
