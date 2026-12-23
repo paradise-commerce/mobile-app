@@ -1,11 +1,10 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { colors }                 from '@/shared/theme';
 
-import { colors } from '@/shared/theme';
-
-export default function FavoritesScreen() {
+export default function SearchScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.title}>Обране</Text>
+      <Text style={styles.title}>Пошук</Text>
     </View>
   );
 }
