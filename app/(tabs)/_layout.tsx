@@ -2,6 +2,8 @@ import { Ionicons }            from '@expo/vector-icons';
 import { Tabs }                from 'expo-router';
 import type { ComponentProps } from 'react';
 
+import { colors } from '@/shared/theme';
+
 type IoniconName = ComponentProps<typeof Ionicons>['name'];
 
 const TABS: {
@@ -21,8 +23,8 @@ export default function TabsLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: '#111111',
-        tabBarInactiveTintColor: '#767676',
+        tabBarActiveTintColor: colors.deepBlack,
+        tabBarInactiveTintColor: colors.textMuted,
         headerTitleAlign: 'center',
       }}
     >

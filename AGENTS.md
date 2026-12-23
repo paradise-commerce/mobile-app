@@ -54,6 +54,25 @@ This is a **standalone repository** for the cross-platform mobile client (mobile
 - **Styles:** When a file grows large, extract its styles into a separate styles file (e.g., `*.styles.ts`) alongside the component/screen.
 - **Commit Messages:** Follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`). If a commit includes multiple or large changes, leave a blank line after the subject header and list the key changes as bullet points (`- ...`).
 
+## Design System & Theme Constants (`src/shared/theme/`)
+
+Use constants from `@/shared/theme` instead of hardcoding colors, spacing, or font styles.
+
+- **Spacing (`spacing.ts`):**
+  - `screenHorizontal`: `8` (`8px` — відступи по краях)
+  - `verticalGap`: `16` (`16px` — відступи між об'єктами по вертикалі)
+- **Typography (`fonts.ts` — шрифт `Antonio`):**
+  - `antonio1`: `Regular` (`Antonio_400Regular`, `400`), `56px` — великі заголовки / банер
+  - `antonio2`: `Regular` (`Antonio_400Regular`, `400`), `40px` — заголовки категорій (`man`, `women`, `limited`)
+  - `antonio3`: `Regular` (`Antonio_400Regular`, `400`), `28px` — заголовки категорій
+  - `antonio4`: `Regular` (`Antonio_400Regular`, `400`), `14px` — назва товару
+  - `antonio5`: `Bold` (`Antonio_700Bold`, `700`), `12px` — ціна
+- **Colors (`colors.ts`):**
+  - **WARM CREAM** (`warmCream`): `#F2EFE8` (`RGB: 242 / 239 / 232`, `CMYK: 0 / 1 / 4 / 5`)
+  - **DEEP BLACK** (`deepBlack`): `#151617` (`RGB: 21 / 22 / 23`, `CMYK: 9 / 4 / 0 / 91`)
+  - **GOLDEN YELLOW** (`goldenYellow`): `#EDB745` (`RGB: 237 / 183 / 69`, `CMYK: 0 / 23 / 71 / 7`)
+  - **LIGHT GRAY** (`lightGray`): `#DDDDDD` (`RGB: 221 / 221 / 221`, `CMYK: 0 / 0 / 0 / 13`)
+
 ## Development Workflow
 
 - **Running Mobile:** Navigate to `mobile/` and run `pnpm start` (or `pnpm expo start`).
@@ -66,3 +85,4 @@ This is a **standalone repository** for the cross-platform mobile client (mobile
 - **Shared API & Server State (`src/shared/api/`):** Configured `openapi-fetch` (`fetchClient`), `openapi-react-query` (`$api`), TanStack `QueryClient` (`queryClient` with `refetchOnWindowFocus: true`, `subscribeFocusManager` binding `focusManager` to `AppState` in `app/_layout.tsx`, and `PersistQueryClientProvider` with `queryPersister`, `gcTime` / `maxAge` of 24h, `buster: '1.0.0'`), `Accept-Language: uk-UA` and Bearer auth middleware reading `inMemoryAuthToken` synchronously. Token is hydrated once at app startup from `expo-secure-store` (`hydrateAuthToken` in `app/_layout.tsx`) and updated on login/logout via `saveAuthToken` / `clearAuthToken`. Includes RFC 7807 `ProblemDetails` helpers (`getApiErrorMessage`, `isProblemDetails`), placeholder `schema.d.ts`, and `pnpm generate:api` script. Base URL is read from `EXPO_PUBLIC_API_URL` (defaults to `http://10.0.2.2:5000`).
 - **Key-Value Storage Abstraction (`src/shared/storage/`):** Defined `KeyValueStorage` interface (`keyValueStorage.ts`), `asyncKeyValueStorage` adapter (`asyncStorage.ts` using `@react-native-async-storage/async-storage`), and `appStorage` export (`index.ts`) consumed by `queryPersister` (`src/shared/api/queryPersister.ts`), allowing future migration to `react-native-mmkv` without touching consumers.
 - **Navigation (`app/`):** Configured Expo Router (`expo-router/entry` in `package.json`, `scheme: "mobile"` and `typedRoutes: true` in `app.json`). Root `app/_layout.tsx` hydrates auth token and wraps `<Stack>` with `SafeAreaProvider` and `PersistQueryClientProvider`. Bottom tab group `app/(tabs)/_layout.tsx` defines `index` (Головна), `catalog` (Каталог), `favorites` (Обране), `cart` (Кошик), and `profile` (Профіль), plus `app/+not-found.tsx`.
+- **Theme Constants (`src/shared/theme/`):** Added `spacing.ts` (`screenHorizontal`, `verticalGap`), updated `colors.ts` (`palette` with `warmCream`, `deepBlack`, `goldenYellow`, `lightGray` + semantic `colors`), updated `fonts.ts` (`fonts` and `typography` presets `antonio1`–`antonio5`), and added barrel export `index.ts`. Applied theme colors/spacing in `app/(tabs)/_layout.tsx`, `app/+not-found.tsx`, and tab placeholder screens.
