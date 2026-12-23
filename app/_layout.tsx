@@ -4,6 +4,7 @@ import { StatusBar }                  from 'expo-status-bar';
 import { useEffect, useState }        from 'react';
 import { SafeAreaProvider }           from 'react-native-safe-area-context';
 import * as SplashScreen              from 'expo-splash-screen';
+import { colors }                     from "@/shared/theme";
 
 import {
   useFonts,
@@ -63,7 +64,14 @@ export default function RootLayout() {
           buster: '1.0.0',
         }}
       >
-        <Stack screenOptions={{ headerShown: false }}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: {
+              backgroundColor: colors.deepBlack,
+            },
+          }}
+        >
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="+not-found" />
         </Stack>

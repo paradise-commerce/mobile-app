@@ -1,5 +1,6 @@
 import { Tabs }   from 'expo-router';
 import { TabBar } from '@/shared/components/TabBar';
+import { colors } from "@/shared/theme";
 
 const TABS = [
   { name: 'index',   title: 'Головна' },
@@ -13,17 +14,13 @@ export default function TabsLayout() {
   return (
     <Tabs
       tabBar={(props) => <TabBar {...props} />}
-      screenOptions={{
-        headerTitleAlign: 'center',
-      }}
+      screenOptions={{ headerShown: false }}
     >
       {TABS.map(({ name, title }) => (
         <Tabs.Screen
           key={name}
           name={name}
-          options={{
-            title,
-          }}
+          options={{ title }}
         />
       ))}
     </Tabs>
