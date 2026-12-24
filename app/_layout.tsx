@@ -56,6 +56,7 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar style="light" />
       <PersistQueryClientProvider
         client={queryClient}
         persistOptions={{
@@ -75,7 +76,6 @@ export default function RootLayout() {
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="+not-found" />
         </Stack>
-        <StatusBar style="auto" />
       </PersistQueryClientProvider>
     </SafeAreaProvider>
   );
