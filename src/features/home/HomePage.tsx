@@ -1,23 +1,29 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { router }                       from "expo-router";
 import { useSafeAreaInsets }            from 'react-native-safe-area-context';
 import { $api }                         from '@/shared/api';
 import { colors, spacing }              from '@/shared/theme';
 import { useTabBarInset }               from '@/shared/components/TabBar';
 import { HeroSection }                  from './components/HeroSection';
 import { CategoriesSection }            from './components/CategoriesSection';
-import { router }                       from "expo-router";
+import { BestSellersSection }           from "./components/BestSellersSection";
 
 export function HomePage() {
   const tabBarInset = useTabBarInset();
   const insets = useSafeAreaInsets();
 
-  const { data: currentDrop } = $api.useQuery('get', '/api/drops/current');
-  const { data: homeCategories } = $api.useQuery('get', '/api/categories', {
-    params: {
-      query: {
-        showOnHome: true,
-      },
-    },
+  const { data: currentDrop } = $api.useQuery(
+    'get', '/api/drops/current'
+  );
+
+  const { data: homeCategories } = $api.useQuery(
+    'get', '/api/categories', {
+    params: { query: { showOnHome: true } }
+  });
+
+  const { data: bestSellers } = $api.useQuery(
+    'get', '/api/catalog/products/best-sellers', {
+    params: { query: { limit: 2 } }
   });
 
   return (
@@ -41,6 +47,8 @@ export function HomePage() {
             params: { categorySlug: category.slug }
           })}
         />
+
+        <BestSellersSection products={bestSellers} />
       </ScrollView>
     </View>
   );
