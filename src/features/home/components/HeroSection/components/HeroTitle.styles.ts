@@ -1,14 +1,11 @@
-import { StyleSheet }                  from 'react-native';
-import { colors, spacing, typography } from '@/shared/theme';
-
-const TITLE_OFFSET_LEFT   = 24;
-const TITLE_OFFSET_BOTTOM = 16;
+import { StyleSheet }         from 'react-native';
+import { colors, typography } from '@/shared/theme';
 
 export const styles = StyleSheet.create({
   titleContainer: {
     position: 'absolute',
-    left: TITLE_OFFSET_LEFT,
-    bottom: TITLE_OFFSET_BOTTOM,
+    left: 24,
+    bottom: 16,
     zIndex: 2,
   },
   titleLine: {

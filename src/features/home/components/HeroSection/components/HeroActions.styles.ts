@@ -1,17 +1,15 @@
-import { StyleSheet }      from 'react-native';
-import { colors, spacing } from '@/shared/theme';
+import { StyleSheet } from 'react-native';
+import { colors }     from '@/shared/theme';
 
 export const ACTION_BUTTON_SIZE = 40;
-const ACTIONS_OFFSET = 16;
-const ACTIONS_GAP = 8;
 
 export const styles = StyleSheet.create({
   actionsContainer: {
     position: 'absolute',
-    top: ACTIONS_OFFSET,
-    right: ACTIONS_OFFSET,
+    top: 16,
+    right: 16,
     flexDirection: 'row',
-    gap: ACTIONS_GAP,
+    gap: 8,
     zIndex: 2,
   },
   actionButton: {

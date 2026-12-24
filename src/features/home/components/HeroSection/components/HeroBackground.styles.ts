@@ -3,14 +3,6 @@ import { colors }     from '@/shared/theme';
 
 export const FILLET_SIZE = 44;
 
-const CUTOUT_WIDTH       = 253;
-const CUTOUT_HEIGHT      = 263;
-const CUTOUT_OFFSET_LEFT = -102;
-const CUTOUT_OFFSET_TOP  = -84;
-
-const TOP_FILLET_OFFSET_LEFT = 140;
-const LEFT_FILLET_OFFSET_TOP = 174;
-
 export const styles = StyleSheet.create({
   backgroundImage: {
     ...StyleSheet.absoluteFill,
@@ -29,21 +21,21 @@ export const styles = StyleSheet.create({
   },
   cutoutCircle: {
     position: 'absolute',
-    width: CUTOUT_WIDTH,
-    height: CUTOUT_HEIGHT,
+    width: 253,
+    height: 263,
     borderRadius: 255,
     backgroundColor: colors.deepBlack,
-    top: CUTOUT_OFFSET_TOP,
-    left: CUTOUT_OFFSET_LEFT,
+    top: -84,
+    left: -102,
   },
   topFillet: {
     position: 'absolute',
     top: 0,
-    left: TOP_FILLET_OFFSET_LEFT,
+    left: 140,
   },
   leftFillet: {
     position: 'absolute',
-    top: LEFT_FILLET_OFFSET_TOP,
+    top: 174,
     left: 0,
   },
 });

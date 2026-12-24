@@ -4,9 +4,6 @@ import { colors }     from '@/shared/theme';
 export const HERO_HEIGHT = 347;
 export const HERO_BORDER_RADIUS = 39;
 
-const LOGO_OFFSET_TOP  = 36;
-const LOGO_OFFSET_LEFT = 12;
-
 export const styles = StyleSheet.create({
   container: {
     position: 'relative',
@@ -18,8 +15,8 @@ export const styles = StyleSheet.create({
   },
   logo: {
     position: 'absolute',
-    top: LOGO_OFFSET_TOP,
-    left: LOGO_OFFSET_LEFT,
+    top: 36,
+    left: 12,
     zIndex: 2,
   },
 });
