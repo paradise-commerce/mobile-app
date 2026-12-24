@@ -7,6 +7,7 @@ import { useTabBarInset }               from '@/shared/components/TabBar';
 import { HeroSection }                  from './components/HeroSection';
 import { CategoriesSection }            from './components/CategoriesSection';
 import { BestSellersSection }           from "./components/BestSellersSection";
+import { InspirationSection }           from "./components/InspirationSection";
 
 export function HomePage() {
   const tabBarInset = useTabBarInset();
@@ -49,6 +50,7 @@ export function HomePage() {
         />
 
         <BestSellersSection products={bestSellers} />
+        <InspirationSection />
       </ScrollView>
     </View>
   );
