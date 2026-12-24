@@ -11,8 +11,7 @@ type HeroActionsProps = {
 
 export function HeroActions({
   onFavoritePress,
-  onNotificationPress,
-  isFavorite = false,
+  onNotificationPress
 }: HeroActionsProps) {
   return (
     <View style={styles.actionsContainer}>
@@ -27,7 +26,6 @@ export function HeroActions({
           size={32}
           color={colors.deepBlack}
           strokeWidth={1}
-          filled={isFavorite}
         />
       </Pressable>
 

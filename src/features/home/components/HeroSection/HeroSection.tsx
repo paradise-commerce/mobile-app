@@ -16,8 +16,7 @@ export type HeroSectionProps = {
 export function HeroSection({
   drop,
   onFavoritePress,
-  onNotificationPress,
-  isFavorite,
+  onNotificationPress
 }: HeroSectionProps) {
   return (
     <View style={styles.container}>
@@ -28,7 +27,6 @@ export function HeroSection({
       <HeroActions
         onFavoritePress={onFavoritePress}
         onNotificationPress={onNotificationPress}
-        isFavorite={isFavorite}
       />
       <HeroTitle releaseDateUtc={drop?.releaseDateUtc} />
     </View>
