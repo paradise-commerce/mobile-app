@@ -21,6 +21,30 @@
   - `src/shared/utils/` — Formatters (e.g., `UAH` currency formatting, dates) and helpers.
 - **Feature Modules (`src/features/<feature-name>/`):** Keep domain-specific logic, feature components, feature hooks, and local state strictly isolated per feature module to avoid merge conflicts. Features may import from `src/shared/`, but should avoid tight cross-imports between different features.
 
+## Feature & Page Structure Convention
+
+Every page/feature module inside `src/features/<feature-name>/` follows a consistent container/presentational layout (established by `src/features/home/` and `src/features/catalog/`):
+
+```text
+src/features/<feature-name>/
+├── index.ts                        # Public barrel export (e.g. export { CatalogPage } from './CatalogPage')
+├── <Feature>Page.tsx               # Page container: safe area, route params, API queries, local state, callbacks
+├── <Feature>Page.styles.ts         # Optional extracted page-level styles
+├── assets/                         # Optional feature-specific static assets
+└── components/
+    └── <SectionName>/
+        ├── index.ts                # Barrel export for the section/component
+        ├── <SectionName>.tsx       # Presentational component receiving data and callbacks via props
+        ├── <SectionName>.styles.ts # Co-located StyleSheet using @/shared/theme tokens
+        └── components/             # Optional subcomponents scoped strictly to this section
+            ├── <SubComponent>.tsx
+            └── <SubComponent>.styles.ts
+```
+
+- **Data & Callback Flow:** API queries (`$api.useQuery`), route params (`useLocalSearchParams`), and shared filter/search state live inside `<Feature>Page.tsx`. Child components receive data and emit events strictly via callback props (`onCategorySelect`, `onSearchChange`, `onFilterPress`, `onSortPress`, etc.).
+- **Route Param Sync in Tabs:** Because Expo Router tab screens stay mounted between visits, synchronize route params (e.g. `categorySlug`) into local state via `useEffect`, not just `useState(initialParam)`.
+- **Localized DTO Display Order:** When rendering `LocalizedTextDto` fields (`{ en, uk }`) in UI components, display `en` first with fallback to `uk` (`field.en || field.uk`).
+
 ## API Contract & Data Rules
 
 - **Backend as Contract Owner:** Backend DTOs and Swagger/OpenAPI specifications in `api/` define all data structures. Do not manually write TypeScript interfaces for backend DTOs. Regenerate `src/shared/api/schema.d.ts` from the backend Swagger/OpenAPI spec whenever API contracts change.

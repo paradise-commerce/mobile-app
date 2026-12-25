@@ -7,3 +7,6 @@ export { TabBarIconProps } from './types';
 export { HeartIcon }       from './HeartIcon';
 export { BellIcon }        from './BellIcon';
 export { BrandLogo }       from './BrandLogo';
+export { BagIcon }         from './BagIcon';
+export { FilterIcon }      from './FilterIcon';
+export { SortIcon }        from './SortIcon';
