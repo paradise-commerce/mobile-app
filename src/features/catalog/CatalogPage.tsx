@@ -6,7 +6,7 @@ import { $api, getApiErrorMessage }     from '@/shared/api';
 import { AppHeader }                    from '@/shared/components/AppHeader';
 import { useDebounce }                  from '@/shared/hooks';
 import { colors }                       from '@/shared/theme';
-import { BagIcon }                      from '@/shared/ui/icons';
+import { CartIcon }                     from '@/shared/ui/icons';
 import { CatalogControls }              from './components/CatalogControls';
 import { ProductsGrid }                 from './components/ProductsGrid';
 import { styles }                       from './CatalogPage.styles';
@@ -72,14 +72,13 @@ export function CatalogPage() {
   };
 
   const handleFilterPress = () => {};
-  const handleSortPress = () => {};
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 8 }]}>
       <AppHeader
         title="CATALOG"
         rightIcon={
-          <BagIcon size={28} color={colors.warmCream} strokeWidth={1.8} />
+          <CartIcon size={28} color={colors.warmCream} strokeWidth={1.8} />
         }
         onRightPress={handleCartPress}
         rightAccessibilityLabel="Cart"
@@ -93,7 +92,6 @@ export function CatalogPage() {
         onCategorySelect={setSelectedCategorySlug}
         totalCount={totalCount}
         onFilterPress={handleFilterPress}
-        onSortPress={handleSortPress}
       />
 
       <ProductsGrid

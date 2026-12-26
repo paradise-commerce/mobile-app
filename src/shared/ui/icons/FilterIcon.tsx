@@ -1,4 +1,4 @@
-import Svg, { Circle, Path } from 'react-native-svg';
+import Svg, { Path } from 'react-native-svg';
 
 import {
   DEFAULT_COLOR,
@@ -15,26 +15,10 @@ export function FilterIcon({
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
       <Path
-        d="M4 7H20M4 17H20"
+        d="M4 6H20M4 12H20M4 18H20M8 4V8M16 10V14M10 16V20"
         stroke={color}
         strokeWidth={strokeWidth}
         strokeLinecap="round"
-      />
-      <Circle
-        cx="9"
-        cy="7"
-        r="2.2"
-        fill="none"
-        stroke={color}
-        strokeWidth={strokeWidth}
-      />
-      <Circle
-        cx="15"
-        cy="17"
-        r="2.2"
-        fill="none"
-        stroke={color}
-        strokeWidth={strokeWidth}
       />
     </Svg>
   );

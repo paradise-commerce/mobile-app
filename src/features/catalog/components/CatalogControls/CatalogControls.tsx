@@ -37,8 +37,7 @@ export function CatalogControls({
   selectedCategorySlug,
   onCategorySelect,
   totalCount,
-  onFilterPress,
-  onSortPress,
+  onFilterPress
 }: CatalogControlsProps) {
   const sortedCategories = useMemo(
     () =>
@@ -130,20 +129,7 @@ export function CatalogControls({
               pressed && styles.actionButtonPressed,
             ]}
           >
-            <FilterIcon size={22} color={colors.warmCream} strokeWidth={1.8} />
-          </Pressable>
-
-          <Pressable
-            onPress={onSortPress}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel="Sort products"
-            style={({ pressed }) => [
-              styles.actionButton,
-              pressed && styles.actionButtonPressed,
-            ]}
-          >
-            <SortIcon size={22} color={colors.warmCream} strokeWidth={1.8} />
+            <FilterIcon size={32} color={colors.warmCream} strokeWidth={1.8} />
           </Pressable>
         </View>
       </View>
