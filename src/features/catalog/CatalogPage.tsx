@@ -73,6 +73,13 @@ export function CatalogPage() {
 
   const handleFilterPress = () => {};
 
+  const handleProductPress = (product: { id: string; slug: string }) => {
+    router.push({
+      pathname: '/product/[idOrSlug]',
+      params: { idOrSlug: product.slug || product.id },
+    });
+  };
+
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 8 }]}>
       <AppHeader
@@ -106,6 +113,7 @@ export function CatalogPage() {
         onRetry={() => {
           void refetch();
         }}
+        onProductPress={handleProductPress}
       />
     </View>
   );

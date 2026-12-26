@@ -49,7 +49,13 @@ export function HomePage() {
           })}
         />
 
-        <BestSellersSection products={bestSellers} />
+        <BestSellersSection
+          products={bestSellers}
+          onProductPress={(product) => router.push({
+            pathname: '/product/[idOrSlug]',
+            params: { idOrSlug: product.slug || product.id },
+          })}
+        />
         <InspirationSection />
       </ScrollView>
     </View>

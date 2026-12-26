@@ -74,6 +74,7 @@ export default function RootLayout() {
           }}
         >
           <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="product/[idOrSlug]" />
           <Stack.Screen name="+not-found" />
         </Stack>
       </PersistQueryClientProvider>

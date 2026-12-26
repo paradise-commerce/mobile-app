@@ -7,7 +7,7 @@ export const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     paddingHorizontal: spacing.screenHorizontal,
-    paddingBottom: 10,
+    paddingBottom: 16,
   },
   leftGroup: {
     flexDirection: 'row',
