@@ -3,9 +3,11 @@ import { View }                         from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets }            from 'react-native-safe-area-context';
 import { $api, getApiErrorMessage }     from '@/shared/api';
+import { AppHeader }                    from '@/shared/components/AppHeader';
 import { useDebounce }                  from '@/shared/hooks';
+import { colors }                       from '@/shared/theme';
+import { BagIcon }                      from '@/shared/ui/icons';
 import { CatalogControls }              from './components/CatalogControls';
-import { CatalogHeader }                from './components/CatalogHeader';
 import { ProductsGrid }                 from './components/ProductsGrid';
 import { styles }                       from './CatalogPage.styles';
 
@@ -65,15 +67,6 @@ export function CatalogPage() {
   const products = productsResponse?.items ?? [];
   const totalCount = Number(productsResponse?.totalCount ?? products.length);
 
-  const handleBackPress = () => {
-    if (router.canGoBack()) {
-      router.back();
-      return;
-    }
-
-    router.replace('/');
-  };
-
   const handleCartPress = () => {
     router.push('/cart');
   };
@@ -83,9 +76,13 @@ export function CatalogPage() {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 8 }]}>
-      <CatalogHeader
-        onBackPress={handleBackPress}
-        onCartPress={handleCartPress}
+      <AppHeader
+        title="CATALOG"
+        rightIcon={
+          <BagIcon size={28} color={colors.warmCream} strokeWidth={1.8} />
+        }
+        onRightPress={handleCartPress}
+        rightAccessibilityLabel="Cart"
       />
 
       <CatalogControls

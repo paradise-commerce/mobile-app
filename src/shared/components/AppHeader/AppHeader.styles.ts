@@ -8,8 +8,6 @@ export const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: spacing.screenHorizontal,
     paddingBottom: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: 'rgba(242, 239, 232, 0.45)',
   },
   leftGroup: {
     flexDirection: 'row',
@@ -29,7 +27,7 @@ export const styles = StyleSheet.create({
     gap: 10,
   },
   title: {
-    ...typography.antonio2,
+    ...typography.antonio3,
     color: colors.warmCream,
     textTransform: 'uppercase',
     includeFontPadding: false,
