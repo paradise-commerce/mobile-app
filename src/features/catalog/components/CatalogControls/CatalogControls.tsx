@@ -53,12 +53,12 @@ export function CatalogControls({
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
-        <SearchIcon size={18} color={colors.textMuted} strokeWidth={1.8} />
+        <SearchIcon size={18} color={colors.deepBlack} strokeWidth={1.8} />
         <TextInput
           value={searchQuery}
           onChangeText={onSearchChange}
-          placeholder="Search drops, garments, styles..."
-          placeholderTextColor={colors.textMuted}
+          placeholder="Search PARADISE..."
+          placeholderTextColor={colors.deepBlack}
           style={styles.searchInput}
           returnKeyType="search"
           autoCapitalize="none"
@@ -77,7 +77,6 @@ export function CatalogControls({
           onPress={() => onCategorySelect(null)}
           style={({ pressed }) => [
             styles.chip,
-            isAllSelected && styles.chipActive,
             pressed && styles.chipPressed,
           ]}
         >
@@ -87,7 +86,7 @@ export function CatalogControls({
               isAllSelected && styles.chipLabelActive,
             ]}
           >
-            ALL
+            {isAllSelected ? '[ ALL ]' : 'ALL'}
           </Text>
         </Pressable>
 
@@ -101,7 +100,6 @@ export function CatalogControls({
               onPress={() => onCategorySelect(category.slug)}
               style={({ pressed }) => [
                 styles.chip,
-                isSelected && styles.chipActive,
                 pressed && styles.chipPressed,
               ]}
             >
@@ -111,7 +109,7 @@ export function CatalogControls({
                   isSelected && styles.chipLabelActive,
                 ]}
               >
-                {label}
+                {isSelected ? `[ ${label} ]` : label}
               </Text>
             </Pressable>
           );
