@@ -13,8 +13,7 @@ import {
 
 import {
   FilterIcon,
-  SearchIcon,
-  SortIcon,
+  SearchIcon
 } from '@/shared/ui/icons';
 
 export type CategoryDto = components['schemas']['CategoryDto'];
