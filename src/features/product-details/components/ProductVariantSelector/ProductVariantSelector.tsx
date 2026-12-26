@@ -1,3 +1,4 @@
+import { useMemo }               from "react";
 import { Pressable, Text, View } from 'react-native';
 import type { components }       from '@/shared/api/schema';
 import { styles }                from './ProductVariantSelector.styles';
@@ -29,6 +30,21 @@ export function ProductVariantSelector({
   const sizeMap = new Map(
     (selectedColor?.sizes ?? []).map((size) => [size.label, size]),
   );
+
+  const sizesInAllColors = useMemo(() => {
+    const set = new Set<string>();
+
+    for (const label of allSizeLabels) {
+      const inEveryColor = colorVariants.every((variant) =>
+        variant.sizes.some((s) => s.label === label && s.available),
+      );
+      if (inEveryColor) {
+        set.add(label);
+      }
+    }
+
+    return set;
+  }, [colorVariants, allSizeLabels]);
 
   return (
     <View style={styles.container}>
@@ -77,6 +93,7 @@ export function ProductVariantSelector({
             const size = sizeMap.get(label);
             const isAvailable = Boolean(size?.available);
             const isSelected = isAvailable && selectedSizeLabel === label;
+            const isAvailableInAllColors = sizesInAllColors.has(label);
 
             return (
               <Pressable
@@ -92,6 +109,7 @@ export function ProductVariantSelector({
                 style={({ pressed }) => [
                   styles.sizePill,
                   isSelected && styles.sizePillSelected,
+                  !isAvailableInAllColors && styles.sizePillUnavailableInAll,
                   !isAvailable && styles.sizePillUnavailable,
                   pressed && isAvailable && styles.optionPressed,
                 ]}

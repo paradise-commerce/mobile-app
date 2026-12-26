@@ -54,6 +54,7 @@ export const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 10,
     borderWidth: 1.5,
+    borderStyle: 'solid',
     borderColor: colors.textMuted,
     backgroundColor: colors.surface,
     alignItems: 'center',
@@ -63,9 +64,11 @@ export const styles = StyleSheet.create({
   sizePillSelected: {
     borderColor: colors.goldenYellow,
   },
+  sizePillUnavailableInAll: {
+    borderStyle: 'dashed',
+  },
   sizePillUnavailable: {
     opacity: 0.4,
-    borderStyle: 'dashed',
   },
   sizeText: {
     ...typography.antonio3,

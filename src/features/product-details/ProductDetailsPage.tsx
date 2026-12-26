@@ -64,9 +64,7 @@ export function ProductDetailsPage() {
   const colorVariants = product?.colors ?? [];
 
   const [selectedColorId, setSelectedColorId] = useState<string | null>(null);
-  const [selectedSizeLabel, setSelectedSizeLabel] = useState<string | null>(
-    null,
-  );
+  const [selectedSizeLabel, setSelectedSizeLabel] = useState<string | null>(null,);
   const [isFavorite, setIsFavorite] = useState(false);
 
   useEffect(() => {
