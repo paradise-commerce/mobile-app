@@ -51,3 +51,12 @@ export type {
   operations,
   paths,
 } from './schema';
+
+export {
+  getCurrentGuestSession,
+  getGuestToken,
+  subscribeGuestSession,
+  hydrateGuestSession,
+  establishGuestSession,
+  destroyGuestSession,
+} from './guestSessionManager';

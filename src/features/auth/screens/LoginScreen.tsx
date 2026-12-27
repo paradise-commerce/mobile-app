@@ -21,6 +21,7 @@ import type { AuthUser } from '../authTypes';
 import { styles } from './LoginScreen.styles';
 
 type LoginScreenProps = {
+  isEnteringGuest?: boolean;
   onLoginSuccess?: (user: AuthUser) => void;
   onRegister?: () => void;
   onForgotPassword?: () => void;
@@ -30,6 +31,7 @@ type LoginScreenProps = {
 };
 
 export function LoginScreen({
+  isEnteringGuest = false,
   onLoginSuccess,
   onRegister,
   onForgotPassword,
@@ -39,12 +41,17 @@ export function LoginScreen({
 }: LoginScreenProps) {
   const form = useLoginForm();
 
+  const isBusy = form.isSubmitting || isEnteringGuest;
+
   const {
     notice,
     dismissNotice,
   } = useAuthNotice();
 
   async function handleLogin(): Promise<void> {
+    if (isEnteringGuest) {
+      return;
+    }
     Keyboard.dismiss();
 
     const user = await form.handleSubmit();
@@ -131,7 +138,7 @@ export function LoginScreen({
               placeholder="example@email.com"
               value={form.email}
               error={form.errors.email}
-              editable={!form.isSubmitting}
+              editable={!isBusy}
               onChangeText={form.handleEmailChange}
               onBlur={form.handleEmailBlur}
               keyboardType="email-address"
@@ -147,7 +154,7 @@ export function LoginScreen({
               placeholder="Введіть пароль"
               value={form.password}
               error={form.errors.password}
-              editable={!form.isSubmitting}
+              editable={!isBusy}
               onChangeText={form.handlePasswordChange}
               onBlur={form.handlePasswordBlur}
               isPassword
@@ -165,7 +172,7 @@ export function LoginScreen({
               <AuthButton
                 title="Забули пароль?"
                 variant="ghost"
-                disabled={form.isSubmitting}
+                disabled={isBusy}
                 onPress={
                   onForgotPassword ?? showUnavailable
                 }
@@ -186,6 +193,7 @@ export function LoginScreen({
             <AuthButton
               title="УВІЙТИ"
               loading={form.isSubmitting}
+              disabled={isEnteringGuest}
               loadingTitle="Вхід..."
               onPress={() => {
                 void handleLogin();
@@ -208,7 +216,7 @@ export function LoginScreen({
               <AuthButton
                 title="Google"
                 variant="secondary"
-                disabled={form.isSubmitting}
+                disabled={isBusy}
                 onPress={onGoogle ?? showUnavailable}
               />
             </View>
@@ -217,7 +225,7 @@ export function LoginScreen({
               <AuthButton
                 title="Apple"
                 variant="secondary"
-                disabled={form.isSubmitting}
+                disabled={isBusy}
                 onPress={onApple ?? showUnavailable}
               />
             </View>
@@ -231,7 +239,7 @@ export function LoginScreen({
             <AuthButton
               title="Зареєструватися"
               variant="ghost"
-              disabled={form.isSubmitting}
+              disabled={isBusy}
               onPress={onRegister ?? showUnavailable}
             />
           </View>
@@ -239,8 +247,10 @@ export function LoginScreen({
           <View style={styles.guestContainer}>
             <AuthButton
               title="Продовжити як гість"
+              loading={isEnteringGuest}
+              loadingTitle="Зачекайте..."
               variant="ghost"
-              disabled={form.isSubmitting}
+              disabled={isBusy}
               onPress={onGuest ?? showUnavailable}
             />
           </View>

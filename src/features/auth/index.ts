@@ -1,4 +1,4 @@
-export {
+﻿export {
   signIn,
   signUp,
   signOut,
@@ -14,6 +14,10 @@ export {
   LoginScreen,
 } from './screens/LoginScreen';
 
+export {
+  RegisterScreen,
+} from './screens/RegisterScreen';
+
 export type {
   AuthResponse,
   AuthUser,
@@ -25,3 +29,12 @@ export type {
   GuestSession,
   GuestMergeSummary,
 } from './authTypes';
+
+export {
+  enterGuestMode,
+  leaveGuestMode,
+} from './services/guestService';
+
+export {
+  useGuestSession,
+} from './hooks/useGuestSession';

@@ -39,6 +39,42 @@ export const styles = StyleSheet.create({
     color: '#AAAAAA',
   },
 
+  guestActions: {
+    gap: 12,
+    marginTop: 24,
+  },
+
+  guestPrimaryButton: {
+    minHeight: 54,
+    padding: 14,
+    backgroundColor: '#EBB73F',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  guestPrimaryText: {
+    color: '#17181A',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+
+  guestSecondaryButton: {
+    minHeight: 54,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#EBB73F',
+    borderRadius: 6,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+
+  guestSecondaryText: {
+    color: '#EBB73F',
+    fontSize: 15,
+    fontWeight: '600',
+  },
+
   actions: {
     marginTop: 'auto',
     paddingTop: 24,

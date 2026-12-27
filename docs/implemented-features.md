@@ -15,3 +15,26 @@
 - **Onboarding (`src/features/onboarding/`):** Three branded introductory screens based on Figma designs, with five local WebP images, shared PARADISE logo, Antonio typography, feature descriptions, page indicators and a fixed NEXT button. Supports horizontal swipe navigation and vertical scrolling on smaller screens. `app/onboarding.tsx` renders `OnboardingScreen`. Content is centralized in `onboardingContent.ts`. Completion is stored through `appStorage` using `paradise:onboarding:completed`. `onboardingStorage.ts` provides completion, reset and subscription functions. Onboarding is device-local and normally shown once. Completion opens login unless an authenticated session already exists. Visual layout and persistence verified on Android emulator. Images extracted from design previews and can be replaced with original assets later.
 - **Authentication (`src/features/auth/`):** Implemented login UI with reusable `AuthInput` and `AuthButton`, email/password validation, password visibility control, submission protection and user-friendly error messages. `authApi.ts` wraps generated backend endpoints. `authService.ts` coordinates session establishment, logout and query cache cleanup. `useLoginForm.ts` manages login form state. `authNotice.ts` and `useAuthNotice.ts` deliver a dismissible warning when server logout cannot be confirmed. Registration, password recovery, social authentication and guest UI are not implemented yet.
 - **Profile (`src/features/profile/`):** Initial authenticated profile screen with logout confirmation, loading state and local session cleanup. `useSignOut.ts` prevents duplicate submissions. The profile route remains thin. Personal information editing, addresses, orders and other profile sections are not implemented yet.
+
+### Email Registration
+
+- Added a dedicated registration screen and protected route.
+- Reuses existing AuthInput, AuthButton and authentication services.
+- Supports optional first and last names, email, password and password confirmation.
+- Includes client-side validation, submission locking and error handling.
+- Successful registration establishes a persistent authenticated session.
+- Registration uses provisional styling consistent with the login screen.
+- Email confirmation UI is planned separately.
+- Core runtime integration scenarios verified on Android emulator.
+
+### Guest Mode
+
+- Creates guest sessions through POST /api/auth/guest.
+- Stores guest tokens separately from authenticated JWT sessions in SecureStore.
+- Restores valid guest sessions during application startup.
+- Allows guests to browse public shop screens.
+- Provides a dedicated guest profile with login, registration and session exit actions.
+- Passes the active guest token during email login and registration.
+- Clears guest session state after successful authentication.
+- Feature-specific guest data migration depends on backend merge handlers.
+- Core runtime integration scenarios verified on Android emulator.

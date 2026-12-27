@@ -1,9 +1,11 @@
-import {
+﻿import {
   clearPersistedQueryCache,
   clearSessionQueryCache,
   destroySession,
   establishSession,
   getCurrentSession,
+  getGuestToken,
+  destroyGuestSession,
 } from '@/shared/api';
 
 import * as authApi from '../api/authApi';
@@ -11,6 +13,7 @@ import * as authApi from '../api/authApi';
 import { setAuthNotice } from './authNotice';
 
 import type {
+  AuthResponse,
   AuthUser,
   LoginRequest,
   RegisterRequest,
@@ -18,7 +21,7 @@ import type {
 
 let authOperationQueue: Promise<void> = Promise.resolve();
 
-function enqueueAuthOperation<T>(
+export function enqueueAuthOperation<T>(
   operation: () => Promise<T>,
 ): Promise<T> {
   const result = authOperationQueue.then(operation);
@@ -36,16 +39,33 @@ async function clearUserData(): Promise<void> {
   await clearPersistedQueryCache();
 }
 
+async function completeAuthentication(
+  response: AuthResponse,
+): Promise<AuthUser> {
+  await clearUserData();
+  await establishSession(response);
+
+  try {
+    await destroyGuestSession();
+  } catch {
+    console.warn(
+      'Не вдалося очистити збережену гостьову сесію.',
+    );
+  }
+
+  return response.user;
+}
+
 export function signIn(
   request: LoginRequest,
 ): Promise<AuthUser> {
   return enqueueAuthOperation(async () => {
-    const response = await authApi.login(request);
+    const response = await authApi.login({
+      ...request,
+      guestToken: getGuestToken() ?? request.guestToken,
+    });
 
-    await clearUserData();
-    await establishSession(response);
-
-    return response.user;
+    return completeAuthentication(response);
   });
 }
 
@@ -53,12 +73,12 @@ export function signUp(
   request: RegisterRequest,
 ): Promise<AuthUser> {
   return enqueueAuthOperation(async () => {
-    const response = await authApi.register(request);
+    const response = await authApi.register({
+      ...request,
+      guestToken: getGuestToken() ?? request.guestToken,
+    });
 
-    await clearUserData();
-    await establishSession(response);
-
-    return response.user;
+    return completeAuthentication(response);
   });
 }
 
@@ -81,9 +101,13 @@ export function signOut(): Promise<void> {
       });
     } finally {
       try {
-        await destroySession();
+        await destroyGuestSession();
       } finally {
-        await clearUserData();
+        try {
+          await destroySession();
+        } finally {
+          await clearUserData();
+        }
       }
     }
   });
@@ -94,9 +118,13 @@ export function signOutEverywhere(): Promise<void> {
     await authApi.logoutAll();
 
     try {
-      await destroySession();
+      await destroyGuestSession();
     } finally {
-      await clearUserData();
+      try {
+        await destroySession();
+      } finally {
+        await clearUserData();
+      }
     }
   });
 }

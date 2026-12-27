@@ -1,7 +1,8 @@
-import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+﻿import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
+import { AppState } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as SplashScreen from 'expo-splash-screen';
 
@@ -17,6 +18,10 @@ import {
   hydrateSession,
   getCurrentSession,
   subscribeSession,
+  hydrateGuestSession,
+  getCurrentGuestSession,
+  subscribeGuestSession,
+  destroyGuestSession,
   ensureValidAccessToken,
   setAccessTokenProvider,
   QUERY_CACHE_MAX_AGE,
@@ -52,37 +57,106 @@ export default function RootLayout() {
   const [isAuthenticated, setIsAuthenticated] =
     useState(() => getCurrentSession() !== null);
 
+  const [guestSession, setGuestSession] =
+    useState(getCurrentGuestSession);
+
   const [onboardingCompleted, setOnboardingCompleted] =
     useState<boolean | null>(null);
 
   useEffect(() => {
     let active = true;
 
-    const unsubscribe = subscribeSession((session) => {
-      if (active) {
-        setIsAuthenticated(session !== null);
-      }
-    });
-
-    hydrateSession()
-      .catch(() => {
-        console.warn('Не вдалося відновити сесію.');
-      })
-      .finally(() => {
+    const unsubscribeAuth = subscribeSession(
+      (session) => {
         if (active) {
-          setIsAuthenticated(
-            getCurrentSession() !== null,
-          );
-
-          setIsAuthReady(true);
+          setIsAuthenticated(session !== null);
         }
-      });
+      },
+    );
+
+    const unsubscribeGuest = subscribeGuestSession(
+      (session) => {
+        if (active) {
+          setGuestSession(session);
+        }
+      },
+    );
+
+    async function initializeSessions(): Promise<void> {
+      try {
+        await hydrateSession();
+      } catch {
+        console.warn('Не вдалося відновити сесію.');
+      }
+
+      try {
+        await hydrateGuestSession();
+
+        if (getCurrentSession()) {
+          await destroyGuestSession();
+        }
+      } catch {
+        console.warn(
+          'Не вдалося відновити гостьову сесію.',
+        );
+      }
+
+      if (active) {
+        setIsAuthenticated(
+          getCurrentSession() !== null,
+        );
+
+        setGuestSession(getCurrentGuestSession());
+
+        setIsAuthReady(true);
+      }
+    }
+
+    void initializeSessions();
 
     return () => {
       active = false;
-      unsubscribe();
+      unsubscribeAuth();
+      unsubscribeGuest();
     };
   }, []);
+
+  useEffect(() => {
+    if (!guestSession) {
+      return;
+    }
+
+    function checkExpiration(): void {
+      if (!getCurrentGuestSession()) {
+        void destroyGuestSession().catch(() => {
+          console.warn(
+            'Не вдалося очистити гостьову сесію.',
+          );
+        });
+      }
+    }
+
+    const timer = setInterval(
+      checkExpiration,
+      60_000,
+    );
+
+    checkExpiration();
+
+    const subscription = AppState.addEventListener(
+      'change',
+      (state) => {
+        if (state === 'active') {
+          checkExpiration();
+        }
+      },
+    );
+
+    return () => {
+      clearInterval(timer);
+      subscription.remove();
+    };
+  }, [guestSession]);
 
   useEffect(() => {
     return subscribeFocusManager();
@@ -116,6 +190,9 @@ export default function RootLayout() {
       unsubscribe();
     };
   }, []);
+
+  const canAccessShop =
+    isAuthenticated || guestSession !== null;
 
   const isReady =
     isAuthReady &&
@@ -171,27 +248,34 @@ export default function RootLayout() {
           <Stack.Protected
             guard={
               onboardingCompleted === true &&
+              canAccessShop
+            }
+          >
+            <Stack.Screen name="(tabs)" />
+
+            <Stack.Screen name="product/[idOrSlug]" />
+          </Stack.Protected>
+
+          <Stack.Protected
+            guard={
+              onboardingCompleted === true &&
               !isAuthenticated
             }
           >
             <Stack.Screen
               name="login"
               options={{
-                gestureEnabled: false,
+                gestureEnabled: guestSession !== null,
                 animation: 'none',
               }}
             />
-          </Stack.Protected>
 
-          <Stack.Protected
-            guard={
-              onboardingCompleted === true &&
-              isAuthenticated
-            }
-          >
-            <Stack.Screen name="(tabs)" />
-
-            <Stack.Screen name="product/[idOrSlug]" />
+            <Stack.Screen
+              name="register"
+              options={{
+                animation: 'slide_from_right',
+              }}
+            />
           </Stack.Protected>
 
           <Stack.Screen name="+not-found" />

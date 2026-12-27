@@ -70,3 +70,14 @@ src/features/<feature-name>/
 - Private account queries and mutations must not be persisted.
 - Authentication transitions clear the query cache and persisted cache.
 - The current cache buster is `2.0.0`.
+
+## Guest Session Management
+
+- guestStorage.ts stores opaque guest session tokens and expiration timestamps in SecureStore.
+- guestSessionManager.ts manages hydration, subscriptions and serialized storage operations.
+- Guest sessions are separate from authenticated JWT sessions.
+- Guest entry and authentication share a serialized operation queue.
+- Login and registration include the current guest token for backend-managed merging.
+- Guest tokens must not be used as Bearer access tokens.
+- Guest navigation permits access to public shop screens while keeping authentication routes available.
+- Guest-specific API transport and feature-level data migration must follow future backend contracts.
