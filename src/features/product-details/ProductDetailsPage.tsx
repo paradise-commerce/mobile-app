@@ -1,3 +1,5 @@
+import { addToCart, useCart } from '@/features/cart';
+import { Alert } from 'react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets }            from 'react-native-safe-area-context';
@@ -33,6 +35,7 @@ function normalizeParam(value?: string | string[]): string | null {
 }
 
 export function ProductDetailsPage() {
+  const cart = useCart();
   const insets = useSafeAreaInsets();
   const { idOrSlug } = useLocalSearchParams<{
     idOrSlug?: string | string[];
@@ -123,7 +126,59 @@ export function ProductDetailsPage() {
     router.push('/cart');
   };
 
-  const handleAddToCartPress = () => {};
+  const handleAddToCartPress = async () => {
+    if (!product || !selectedColor || !selectedSizeLabel) {
+      return;
+    }
+
+    const size = selectedColor.sizes.find(
+      (item) => item.label === selectedSizeLabel,
+    );
+
+    if (!size?.available) {
+      return;
+    }
+
+    const price =
+      selectedColor.priceOverride ?? product.price;
+
+    try {
+      await addToCart({
+        variantId: size.variantId,
+        productId: product.id,
+        slug: product.slug,
+        title: product.title.en || product.title.uk,
+        colorId: selectedColor.colorId,
+        colorName:
+          selectedColor.name.en || selectedColor.name.uk,
+        size: size.label,
+        imageUrl: selectedColor.images[0] ?? null,
+        unitPrice: Number(price.amount),
+        currency: price.currency,
+        symbol: price.symbol,
+        availableQuantity: Number(size.availableQuantity),
+      });
+
+      Alert.alert(
+        'Додано до кошика',
+        product.title.en || product.title.uk,
+        [
+          { text: 'Продовжити покупки' },
+          {
+            text: 'До кошика',
+            onPress: () => router.push('/cart'),
+          },
+        ],
+      );
+    } catch (error) {
+      Alert.alert(
+        'Помилка',
+        error instanceof Error
+          ? error.message
+          : 'Не вдалося додати товар.',
+      );
+    }
+  };
 
   const handleFavoritePress = () => {
     setIsFavorite((prev) => !prev);
@@ -134,7 +189,17 @@ export function ProductDetailsPage() {
     ? `${displayPrice.symbol}${displayPrice.amount}`
     : '';
   const title = product ? product.title.en || product.title.uk : '';
-  const isAddToCartDisabled = !selectedColor || !selectedSizeLabel;
+  const isAddToCartDisabled =
+    cart.isLoading ||
+    !cart.owner ||
+    !selectedColor ||
+    !selectedSizeLabel ||
+    !selectedColor.sizes.some(
+      (size) =>
+        size.label === selectedSizeLabel &&
+        size.available &&
+        Number(size.availableQuantity) > 0,
+    );
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top + 8 }]}>

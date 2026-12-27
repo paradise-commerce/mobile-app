@@ -81,3 +81,14 @@ src/features/<feature-name>/
 - Guest tokens must not be used as Bearer access tokens.
 - Guest navigation permits access to public shop screens while keeping authentication routes available.
 - Guest-specific API transport and feature-level data migration must follow future backend contracts.
+
+
+## Temporary Local Cart
+
+- The cart feature uses appStorage for temporary client-side persistence.
+- Cart ownership is isolated by authenticated user ID or guest session ID.
+- Product variant IDs identify individual cart lines.
+- Prices and available quantities are snapshots from the catalog.
+- Client-side totals are estimates, not authoritative checkout calculations.
+- The backend remains responsible for final prices, stock validation, discounts and order creation.
+- Server synchronization and guest cart migration require a future cart API contract.

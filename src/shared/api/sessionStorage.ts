@@ -12,7 +12,7 @@ export type AuthSession = Pick<
   | 'refreshToken'
   | 'refreshTokenExpiresAtUtc'
   | 'tokenType'
->;
+> & { userId?: string };
 
 function isValidSession(value: unknown): value is AuthSession {
   if (typeof value !== 'object' || value === null) {
@@ -44,6 +44,7 @@ export function createAuthSession(
     refreshToken: response.refreshToken,
     refreshTokenExpiresAtUtc: response.refreshTokenExpiresAtUtc,
     tokenType: response.tokenType,
+    userId: response.user.id,
   };
 }
 

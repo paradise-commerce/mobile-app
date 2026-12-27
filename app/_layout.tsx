@@ -1,4 +1,5 @@
-﻿import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
+import { synchronizeCart } from '@/features/cart';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -190,6 +191,42 @@ export default function RootLayout() {
       unsubscribe();
     };
   }, []);
+
+  useEffect(() => {
+    if (!isAuthReady) {
+      return;
+    }
+
+    let identity = '';
+
+    function sync(): void {
+      const auth = getCurrentSession();
+      const guest = getCurrentGuestSession();
+
+      const nextIdentity = auth
+        ? `user:${auth.userId ?? auth.refreshToken}`
+        : guest
+          ? `guest:${guest.guestSessionId}`
+          : 'none';
+
+      if (nextIdentity === identity) {
+        return;
+      }
+
+      identity = nextIdentity;
+      void synchronizeCart();
+    }
+
+    const unsubscribeAuth = subscribeSession(sync);
+    const unsubscribeGuest = subscribeGuestSession(sync);
+
+    sync();
+
+    return () => {
+      unsubscribeAuth();
+      unsubscribeGuest();
+    };
+  }, [isAuthReady]);
 
   const canAccessShop =
     isAuthenticated || guestSession !== null;

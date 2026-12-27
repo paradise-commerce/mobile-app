@@ -1,4 +1,4 @@
-﻿# Implemented Features Log
+# Implemented Features Log
 
 > *Instruction for AI:* When you finish implementing a new feature or screen, document its folder path, key hooks/screens, and important client-side rules below. Do not list planned or hypothetical features as completed.
 
@@ -37,4 +37,16 @@
 - Passes the active guest token during email login and registration.
 - Clears guest session state after successful authentication.
 - Feature-specific guest data migration depends on backend merge handlers.
+- Core runtime integration scenarios verified on Android emulator.
+
+
+## Local Shopping Cart
+
+- Product details integration using selected color and size.
+- Variant-based cart lines.
+- Quantity adjustment and item removal.
+- Preliminary stock limits and currency-specific subtotals.
+- Local persistence separated by user and guest session.
+- Empty cart state and product navigation.
+- Checkout is disabled until backend support is implemented.
 - Core runtime integration scenarios verified on Android emulator.
