@@ -10,10 +10,14 @@ import {
   SafeAreaView,
 } from 'react-native-safe-area-context';
 
+import { useTabBarInset } from '@/shared/components/TabBar';
+
 import { useSignOut } from '../hooks/useSignOut';
 import { styles } from './ProfileScreen.styles';
 
 export function ProfileScreen() {
+  const tabBarInset = useTabBarInset();
+
   const {
     isSigningOut,
     confirmSignOut,
@@ -25,7 +29,10 @@ export function ProfileScreen() {
       edges={['top', 'left', 'right']}
     >
       <ScrollView
-        contentContainerStyle={styles.content}
+        contentContainerStyle={[
+          styles.content,
+          { paddingBottom: tabBarInset },
+        ]}
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.heading}>

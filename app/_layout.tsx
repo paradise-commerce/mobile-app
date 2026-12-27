@@ -1,15 +1,8 @@
-import {
-  PersistQueryClientProvider,
-} from '@tanstack/react-query-persist-client';
-
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-
-import {
-  SafeAreaProvider,
-} from 'react-native-safe-area-context';
-
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 import * as SplashScreen from 'expo-splash-screen';
 
 import {
@@ -39,6 +32,8 @@ import {
   subscribeOnboarding,
 } from '@/features/onboarding';
 
+import { colors } from '@/shared/theme';
+
 void SplashScreen.preventAutoHideAsync();
 
 setAccessTokenProvider(ensureValidAccessToken);
@@ -63,19 +58,15 @@ export default function RootLayout() {
   useEffect(() => {
     let active = true;
 
-    const unsubscribe = subscribeSession(
-      (session) => {
-        if (active) {
-          setIsAuthenticated(session !== null);
-        }
-      },
-    );
+    const unsubscribe = subscribeSession((session) => {
+      if (active) {
+        setIsAuthenticated(session !== null);
+      }
+    });
 
     hydrateSession()
       .catch(() => {
-        console.warn(
-          'Не вдалося відновити сесію.',
-        );
+        console.warn('Не вдалося відновити сесію.');
       })
       .finally(() => {
         if (active) {
@@ -143,6 +134,8 @@ export default function RootLayout() {
 
   return (
     <SafeAreaProvider>
+      <StatusBar style="light" />
+
       <PersistQueryClientProvider
         client={queryClient}
         persistOptions={{
@@ -155,17 +148,12 @@ export default function RootLayout() {
           },
         }}
       >
-        <StatusBar
-          style={
-            onboardingCompleted && isAuthenticated
-              ? 'auto'
-              : 'light'
-          }
-        />
-
         <Stack
           screenOptions={{
             headerShown: false,
+            contentStyle: {
+              backgroundColor: colors.deepBlack,
+            },
           }}
         >
           <Stack.Protected
@@ -202,6 +190,8 @@ export default function RootLayout() {
             }
           >
             <Stack.Screen name="(tabs)" />
+
+            <Stack.Screen name="product/[idOrSlug]" />
           </Stack.Protected>
 
           <Stack.Screen name="+not-found" />

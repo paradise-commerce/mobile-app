@@ -1,0 +1,137 @@
+import { useMemo }         from 'react';
+import type { components } from '@/shared/api/schema';
+import { colors }          from '@/shared/theme';
+import { styles }          from './CatalogControls.styles';
+
+import {
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+
+import {
+  FilterIcon,
+  SearchIcon
+} from '@/shared/ui/icons';
+
+export type CategoryDto = components['schemas']['CategoryDto'];
+
+export type CatalogControlsProps = {
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+  categories?: CategoryDto[];
+  selectedCategorySlug: string | null;
+  onCategorySelect: (slug: string | null) => void;
+  totalCount: number;
+  onFilterPress?: () => void;
+  onSortPress?: () => void;
+};
+
+export function CatalogControls({
+  searchQuery,
+  onSearchChange,
+  categories = [],
+  selectedCategorySlug,
+  onCategorySelect,
+  totalCount,
+  onFilterPress
+}: CatalogControlsProps) {
+  const sortedCategories = useMemo(
+    () =>
+      [...categories].sort(
+        (a, b) => Number(a.sortOrder) - Number(b.sortOrder),
+      ),
+    [categories],
+  );
+
+  const isAllSelected = selectedCategorySlug === null;
+
+  return (
+    <View style={styles.container}>
+      <View style={styles.searchContainer}>
+        <SearchIcon size={18} color={colors.deepBlack} strokeWidth={1.8} />
+        <TextInput
+          value={searchQuery}
+          onChangeText={onSearchChange}
+          placeholder="Search PARADISE..."
+          placeholderTextColor={colors.deepBlack}
+          style={styles.searchInput}
+          returnKeyType="search"
+          autoCapitalize="none"
+          autoCorrect={false}
+          clearButtonMode="while-editing"
+        />
+      </View>
+
+      <ScrollView
+        horizontal
+        showsHorizontalScrollIndicator={false}
+        style={styles.chipsScroll}
+        contentContainerStyle={styles.chipsContent}
+      >
+        <Pressable
+          onPress={() => onCategorySelect(null)}
+          style={({ pressed }) => [
+            styles.chip,
+            pressed && styles.chipPressed,
+          ]}
+        >
+          <Text
+            style={[
+              styles.chipLabel,
+              isAllSelected && styles.chipLabelActive,
+            ]}
+          >
+            {isAllSelected ? '[ ALL ]' : 'ALL'}
+          </Text>
+        </Pressable>
+
+        {sortedCategories.map((category) => {
+          const isSelected = selectedCategorySlug === category.slug;
+          const label = category.name.en || category.name.uk;
+
+          return (
+            <Pressable
+              key={category.id}
+              onPress={() => onCategorySelect(category.slug)}
+              style={({ pressed }) => [
+                styles.chip,
+                pressed && styles.chipPressed,
+              ]}
+            >
+              <Text
+                style={[
+                  styles.chipLabel,
+                  isSelected && styles.chipLabelActive,
+                ]}
+              >
+                {isSelected ? `[ ${label} ]` : label}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+
+      <View style={styles.metaRow}>
+        <Text style={styles.countText}>{`${totalCount} PRODUCTS`}</Text>
+
+        <View style={styles.actions}>
+          <Pressable
+            onPress={onFilterPress}
+            hitSlop={8}
+            accessibilityRole="button"
+            accessibilityLabel="Filter products"
+            style={({ pressed }) => [
+              styles.actionButton,
+              pressed && styles.actionButtonPressed,
+            ]}
+          >
+            <FilterIcon size={32} color={colors.warmCream} strokeWidth={1.8} />
+          </Pressable>
+        </View>
+      </View>
+    </View>
+  );
+}

@@ -2,7 +2,7 @@ import createFetchClient, { type Middleware } from 'openapi-fetch';
 import createClient from 'openapi-react-query';
 import type { paths } from './schema';
 
-const DEFAULT_API_URL = 'http://10.0.2.2:5000';
+const DEFAULT_API_URL = 'http://10.0.2.2:5095';
 
 export const API_BASE_URL =
   process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '') ||
@@ -45,6 +45,16 @@ const localizationMiddleware: Middleware = {
     }
 
     return request;
+  }
+};
+
+const loggerMiddleware: Middleware = {
+  async onRequest({ request }) {
+    console.log('>>> API REQUEST:', request.method, request.url);
+    return request;
+  },
+  async onResponse({ request, response }) {
+    console.log('<<< API RESPONSE:', response.status, request.url);
   },
 };
 
@@ -81,6 +91,7 @@ export const fetchClient = createFetchClient<paths>({
 });
 
 fetchClient.use(localizationMiddleware);
+fetchClient.use(loggerMiddleware);
 fetchClient.use(authMiddleware);
 
 export const $api = createClient(fetchClient);

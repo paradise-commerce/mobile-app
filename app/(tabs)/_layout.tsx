@@ -1,45 +1,26 @@
-import { Ionicons }            from '@expo/vector-icons';
-import { Tabs }                from 'expo-router';
-import type { ComponentProps } from 'react';
+import { Tabs }   from 'expo-router';
+import { TabBar } from '@/shared/components/TabBar';
+import { colors } from "@/shared/theme";
 
-type IoniconName = ComponentProps<typeof Ionicons>['name'];
-
-const TABS: {
-  name: string;
-  title: string;
-  activeIcon: IoniconName;
-  inactiveIcon: IoniconName;
-}[] = [
-  { name: 'index',     title: 'Головна', activeIcon: 'home',   inactiveIcon: 'home-outline'   },
-  { name: 'catalog',   title: 'Каталог', activeIcon: 'grid',   inactiveIcon: 'grid-outline'   },
-  { name: 'favorites', title: 'Обране',  activeIcon: 'heart',  inactiveIcon: 'heart-outline'  },
-  { name: 'cart',      title: 'Кошик',   activeIcon: 'bag',    inactiveIcon: 'bag-outline'    },
-  { name: 'profile',   title: 'Профіль', activeIcon: 'person', inactiveIcon: 'person-outline' },
-];
+const TABS = [
+  { name: 'index',   title: 'Головна' },
+  { name: 'search',  title: 'Пошук'   },
+  { name: 'catalog', title: 'Каталог' },
+  { name: 'cart',    title: 'Кошик'   },
+  { name: 'profile', title: 'Профіль' },
+] as const;
 
 export default function TabsLayout() {
   return (
     <Tabs
-      screenOptions={{
-        tabBarActiveTintColor: '#111111',
-        tabBarInactiveTintColor: '#767676',
-        headerTitleAlign: 'center',
-      }}
+      tabBar={(props) => <TabBar {...props} />}
+      screenOptions={{ headerShown: false }}
     >
-      {TABS.map(({ name, title, activeIcon, inactiveIcon }) => (
+      {TABS.map(({ name, title }) => (
         <Tabs.Screen
           key={name}
           name={name}
-          options={{
-            title,
-            tabBarIcon: ({ color, size, focused }) => (
-              <Ionicons
-                name={focused ? activeIcon : inactiveIcon}
-                size={size}
-                color={typeof color === 'string' ? color : undefined}
-              />
-            ),
-          }}
+          options={{ title }}
         />
       ))}
     </Tabs>

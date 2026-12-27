@@ -1,22 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { CatalogPage } from '@/features/catalog';
 
 export default function CatalogScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Каталог</Text>
-    </View>
-  );
+  return <CatalogPage />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '600',
-  },
-});

@@ -1,5 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
+import { colors } from '@/shared/theme';
+
 export default function CartScreen() {
   return (
     <View style={styles.container}>
@@ -13,7 +15,7 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.warmCream,
   },
   title: {
     fontSize: 18,
