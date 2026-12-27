@@ -1,7 +1,6 @@
-
 import { StyleSheet, View } from 'react-native';
 
-import { colors } from '@/shared/theme/colors';
+import { colors } from '@/shared/theme';
 
 interface PageIndicatorProps {
   count: number;
@@ -36,18 +35,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
+    gap: 6,
   },
 
   dot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-    backgroundColor: colors.textMuted,
+    width: 6,
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: colors.lightGray,
   },
 
   activeDot: {
-    width: 24,
-    backgroundColor: colors.accent,
+    width: 20,
+    backgroundColor: colors.goldenYellow,
   },
 });

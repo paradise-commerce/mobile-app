@@ -1,7 +1,7 @@
-
 import { useRef, useState } from 'react';
-import { StatusBar }        from 'expo-status-bar';
-import { SafeAreaView }     from 'react-native-safe-area-context';
+import { Ionicons } from '@expo/vector-icons';
+import { StatusBar } from 'expo-status-bar';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
 import {
   ActivityIndicator,
@@ -18,9 +18,9 @@ import type {
   NativeSyntheticEvent,
 } from 'react-native';
 
-import { colors }          from '@/shared/theme/colors';
+import { colors } from '@/shared/theme';
+
 import { OnboardingSlide } from '../components/OnboardingSlide';
-import { PageIndicator }   from '../components/PageIndicator';
 
 import {
   onboardingLabels,
@@ -30,7 +30,7 @@ import {
 import type { OnboardingPage } from '../onboardingContent';
 
 import { completeOnboarding } from '../onboardingStorage';
-import { styles }             from './OnboardingScreen.styles';
+import { styles } from './OnboardingScreen.styles';
 
 export function OnboardingScreen() {
   const { width } = useWindowDimensions();
@@ -92,23 +92,6 @@ export function OnboardingScreen() {
     <SafeAreaView style={styles.container}>
       <StatusBar style="light" />
 
-      <View style={styles.header}>
-        <Text style={styles.brand}>
-          {onboardingLabels.brand}
-        </Text>
-
-        <Pressable
-          style={styles.skipButton}
-          disabled={isFinishing}
-          accessibilityRole="button"
-          onPress={() => void finishOnboarding()}
-        >
-          <Text style={styles.skipText}>
-            {onboardingLabels.skip}
-          </Text>
-        </Pressable>
-      </View>
-
       <FlatList
         ref={listRef}
         style={styles.slides}
@@ -125,22 +108,23 @@ export function OnboardingScreen() {
           offset: width * index,
           index,
         })}
-        renderItem={({ item }) => (
+        renderItem={({ item, index }) => (
           <OnboardingSlide
             page={item}
             width={width}
+            index={index}
           />
         )}
       />
 
       <View style={styles.footer}>
-        <PageIndicator
-          count={onboardingPages.length}
-          activeIndex={activeIndex}
-        />
-
         <Pressable
           accessibilityRole="button"
+          accessibilityLabel={
+            isLastPage
+              ? 'Finish onboarding'
+              : 'Next page'
+          }
           disabled={isFinishing}
           onPress={handleNext}
           style={({ pressed }) => [
@@ -151,14 +135,20 @@ export function OnboardingScreen() {
         >
           {isFinishing ? (
             <ActivityIndicator
-              color={colors.textInverse}
+              color={colors.deepBlack}
             />
           ) : (
-            <Text style={styles.nextButtonText}>
-              {isLastPage
-                ? onboardingLabels.start
-                : onboardingLabels.next}
-            </Text>
+            <>
+              <Text style={styles.nextButtonText}>
+                {onboardingLabels.next}
+              </Text>
+
+              <Ionicons
+                name="chevron-forward"
+                size={18}
+                color={colors.deepBlack}
+              />
+            </>
           )}
         </Pressable>
       </View>

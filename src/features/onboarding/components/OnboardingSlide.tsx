@@ -1,25 +1,93 @@
-
 import { Ionicons } from '@expo/vector-icons';
-import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/shared/theme/colors';
-import { fonts }  from '@/shared/theme/fonts';
+import {
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 
-import type { OnboardingPage } from '../onboardingContent';
+import { colors, fonts, spacing } from '@/shared/theme';
+
+import {
+  BrandLogo,
+  HeartIcon,
+  BellIcon,
+} from '@/shared/ui/icons';
+
+import { PageIndicator } from './PageIndicator';
+
+import {
+  onboardingLabels,
+  onboardingPages,
+} from '../onboardingContent';
+
+import type {
+  OnboardingPage,
+  OnboardingFeature,
+  OnboardingFeatureIcon,
+} from '../onboardingContent';
 
 interface OnboardingSlideProps {
   page: OnboardingPage;
   width: number;
+  index: number;
 }
 
-function ImagePlaceholder() {
+function FeatureIcon({
+  icon,
+}: {
+  icon: OnboardingFeatureIcon;
+}) {
+  switch (icon) {
+    case 'grid':
+      return (
+        <Ionicons
+          name="grid-outline"
+          size={20}
+          color={colors.warmCream}
+        />
+      );
+
+    case 'heart':
+      return (
+        <HeartIcon
+          size={22}
+          color={colors.warmCream}
+        />
+      );
+
+    case 'bell':
+      return (
+        <BellIcon
+          size={22}
+          color={colors.warmCream}
+        />
+      );
+  }
+}
+
+function FeatureItem({
+  feature,
+}: {
+  feature: OnboardingFeature;
+}) {
   return (
-    <View style={styles.placeholder}>
-      <Ionicons
-        name="image-outline"
-        size={32}
-        color={colors.textMuted}
-      />
+    <View style={styles.featureRow}>
+      <View style={styles.featureIcon}>
+        <FeatureIcon icon={feature.icon} />
+      </View>
+
+      <View style={styles.featureContent}>
+        <Text style={styles.featureTitle}>
+          {feature.title}
+        </Text>
+
+        <Text style={styles.featureDescription}>
+          {feature.description}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -27,50 +95,120 @@ function ImagePlaceholder() {
 export function OnboardingSlide({
   page,
   width,
+  index,
 }: OnboardingSlideProps) {
+  const contentWidth =
+    width - spacing.screenHorizontal * 2;
+
+  const scale = Math.min(contentWidth / 374, 1.15);
+
+  const mediaHeight =
+    page.layout === 'single'
+      ? contentWidth * (440 / 374)
+      : page.layout === 'vertical'
+        ? contentWidth * (366 / 374)
+        : contentWidth * (286 / 374);
+
   return (
     <View style={[styles.container, { width }]}>
-      <View style={styles.media}>
-        {page.layout === 'single' && (
-          <ImagePlaceholder />
-        )}
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        nestedScrollEnabled
+        contentContainerStyle={styles.scrollContent}
+      >
+        <View
+          style={[
+            styles.media,
+            { height: mediaHeight },
+          ]}
+        >
+          {page.layout === 'vertical' ? (
+            <View style={styles.imageRow}>
+              <View style={styles.mainImageBlock}>
+                <Image
+                  source={page.images[0]}
+                  style={styles.image}
+                  resizeMode="cover"
+                />
+              </View>
 
-        {page.layout === 'vertical' && (
-          <View style={styles.row}>
-            <View style={styles.largeBlock}>
-              <ImagePlaceholder />
+              <View style={styles.smallColumn}>
+                <Image
+                  source={page.images[1]}
+                  style={styles.image}
+                  resizeMode="cover"
+                />
+
+                <Image
+                  source={page.images[2]}
+                  style={styles.image}
+                  resizeMode="cover"
+                />
+              </View>
             </View>
+          ) : (
+            <Image
+              source={page.images[0]}
+              resizeMode="cover"
+              style={[
+                styles.image,
+                page.layout === 'horizontal' &&
+                  styles.outlinedImage,
+              ]}
+            />
+          )}
+        </View>
 
-            <View style={styles.smallColumn}>
-              <ImagePlaceholder />
-              <ImagePlaceholder />
-            </View>
-          </View>
-        )}
+        <View style={styles.brandRow}>
+          <Text style={styles.brandText}>
+            {onboardingLabels.brand}
+          </Text>
 
-        {page.layout === 'horizontal' && (
-          <View style={styles.column}>
-            <View style={styles.largeBlock}>
-              <ImagePlaceholder />
-            </View>
+          <BrandLogo size={23} />
+        </View>
 
-            <View style={styles.smallRow}>
-              <ImagePlaceholder />
-              <ImagePlaceholder />
-            </View>
-          </View>
-        )}
-      </View>
-
-      <View style={styles.content}>
-        <Text style={styles.title}>
+        <Text
+          style={[
+            styles.title,
+            {
+              fontSize: 28 * scale,
+              lineHeight: 44 * scale,
+            },
+          ]}
+        >
           {page.title}
         </Text>
 
-        <Text style={styles.description}>
+        <Text
+          style={[
+            styles.description,
+            {
+              fontSize: 14 * scale,
+              lineHeight: 18 * scale,
+            },
+          ]}
+        >
           {page.description}
         </Text>
-      </View>
+
+        {page.features && (
+          <View style={styles.features}>
+            {page.features.map((feature) => (
+              <FeatureItem
+                key={feature.id}
+                feature={feature}
+              />
+            ))}
+          </View>
+        )}
+
+        <View style={styles.indicator}>
+          <PageIndicator
+            count={onboardingPages.length}
+            activeIndex={index}
+          />
+        </View>
+      </ScrollView>
     </View>
   );
 }
@@ -78,67 +216,113 @@ export function OnboardingSlide({
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    paddingHorizontal: 24,
-    paddingTop: 16,
+    paddingHorizontal: spacing.screenHorizontal,
+  },
+
+  scrollContent: {
+    paddingTop: 8,
+    paddingBottom: 16,
   },
 
   media: {
-    flex: 1,
-    minHeight: 120,
+    width: '100%',
   },
 
-  placeholder: {
+  image: {
     flex: 1,
+    width: '100%',
+    height: '100%',
+    borderRadius: 10,
     backgroundColor: colors.surface,
-    borderRadius: 8,
+  },
+
+  outlinedImage: {
+    borderWidth: 1,
+    borderColor: colors.lightGray,
+  },
+
+  imageRow: {
+    flex: 1,
+    flexDirection: 'row',
+    gap: 10,
+  },
+
+  mainImageBlock: {
+    flex: 410,
+  },
+
+  smallColumn: {
+    flex: 318,
+    gap: 10,
+  },
+
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    marginTop: spacing.verticalGap,
+    marginBottom: 14,
+  },
+
+  brandText: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    color: colors.warmCream,
+  },
+
+  title: {
+    fontFamily: fonts.regular,
+    color: colors.warmCream,
+    includeFontPadding: false,
+  },
+
+  description: {
+    fontFamily: fonts.regular,
+    color: colors.warmCream,
+    marginTop: 6,
+    includeFontPadding: false,
+  },
+
+  features: {
+    marginTop: 26,
+    gap: 18,
+  },
+
+  featureRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+
+  featureIcon: {
+    width: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
 
-  row: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 8,
-  },
-
-  column: {
+  featureContent: {
     flex: 1,
     gap: 8,
   },
 
-  largeBlock: {
-    flex: 2,
+  featureTitle: {
+    fontFamily: fonts.regular,
+    fontSize: 14,
+    lineHeight: 18,
+    color: colors.warmCream,
+    includeFontPadding: false,
   },
 
-  smallColumn: {
-    flex: 1,
-    gap: 8,
+  featureDescription: {
+    fontFamily: fonts.regular,
+    fontSize: 12,
+    lineHeight: 16,
+    color: colors.warmCream,
+    includeFontPadding: false,
   },
 
-  smallRow: {
-    flex: 1,
-    flexDirection: 'row',
-    gap: 8,
-  },
-
-  content: {
-    paddingTop: 24,
-    paddingBottom: 16,
-    gap: 12,
+  indicator: {
+    marginTop: spacing.verticalGap,
     alignItems: 'center',
-  },
-
-  title: {
-    fontFamily: fonts.heading,
-    fontSize: 28,
-    color: colors.textPrimary,
-    textAlign: 'center',
-  },
-
-  description: {
-    fontSize: 15,
-    lineHeight: 22,
-    color: colors.textMuted,
-    textAlign: 'center',
   },
 });

@@ -1,38 +1,11 @@
-
 import { StyleSheet } from 'react-native';
 
-import { colors } from '@/shared/theme/colors';
-import { fonts }  from '@/shared/theme/fonts';
+import { colors, fonts, spacing } from '@/shared/theme';
 
 export const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: colors.background,
-  },
-
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 24,
-    paddingVertical: 16,
-  },
-
-  brand: {
-    fontFamily: fonts.brand,
-    fontSize: 26,
-    color: colors.accent,
-    letterSpacing: 2,
-  },
-
-  skipButton: {
-    paddingVertical: 8,
-    paddingLeft: 12,
-  },
-
-  skipText: {
-    fontSize: 14,
-    color: colors.textMuted,
+    backgroundColor: colors.deepBlack,
   },
 
   slides: {
@@ -40,18 +13,22 @@ export const styles = StyleSheet.create({
   },
 
   footer: {
-    paddingHorizontal: 24,
-    paddingTop: 16,
-    paddingBottom: 24,
-    gap: 24,
+    marginHorizontal: spacing.screenHorizontal,
+    paddingHorizontal: 20,
+    paddingTop: 10,
+    paddingBottom: 8,
+    borderTopWidth: 1,
+    borderTopColor: colors.lightGray,
   },
 
   nextButton: {
-    minHeight: 54,
+    minHeight: 46,
     borderRadius: 8,
-    backgroundColor: colors.accent,
+    backgroundColor: colors.lightGray,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    gap: 10,
   },
 
   nextButtonPressed: {
@@ -63,8 +40,10 @@ export const styles = StyleSheet.create({
   },
 
   nextButtonText: {
-    color: colors.textInverse,
-    fontSize: 16,
-    fontWeight: '600',
+    fontFamily: fonts.bold,
+    fontSize: 28,
+    lineHeight: 34,
+    color: colors.deepBlack,
+    includeFontPadding: false,
   },
 });
