@@ -1,26 +1,41 @@
 import createFetchClient, { type Middleware } from 'openapi-fetch';
-import createClient                           from 'openapi-react-query';
-import type { paths }                         from './schema';
+import createClient from 'openapi-react-query';
+import type { paths } from './schema';
 
 const DEFAULT_API_URL = 'http://10.0.2.2:5000';
 
 export const API_BASE_URL =
-  process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '') || DEFAULT_API_URL;
+  process.env.EXPO_PUBLIC_API_URL?.replace(/\/+$/, '') ||
+  DEFAULT_API_URL;
+
+type AccessTokenProvider = () => Promise<string | null>;
 
 let inMemoryAuthToken: string | null = null;
 
-/**
- * Returns the current in-memory bearer token.
- */
+let accessTokenProvider: AccessTokenProvider | null = null;
+
+const AUTH_REFRESH_EXCLUDED_PATHS = new Set<string>([
+  '/api/auth/register',
+  '/api/auth/login',
+  '/api/auth/oauth/google',
+  '/api/auth/oauth/apple',
+  '/api/auth/refresh',
+  '/api/auth/guest',
+  '/api/auth/logout',
+]);
+
 export function getAuthToken(): string | null {
   return inMemoryAuthToken;
 }
 
-/**
- * Sets an in-memory bearer token for authenticated API requests.
- */
 export function setAuthToken(token: string | null): void {
   inMemoryAuthToken = token;
+}
+
+export function setAccessTokenProvider(
+  provider: AccessTokenProvider | null,
+): void {
+  accessTokenProvider = provider;
 }
 
 const localizationMiddleware: Middleware = {
@@ -34,9 +49,24 @@ const localizationMiddleware: Middleware = {
 };
 
 const authMiddleware: Middleware = {
-  async onRequest({ request }) {
-    if (inMemoryAuthToken && !request.headers.has('Authorization')) {
-      request.headers.set('Authorization', `Bearer ${inMemoryAuthToken}`);
+  async onRequest({ request, schemaPath }) {
+    if (request.headers.has('Authorization')) {
+      return request;
+    }
+
+    if (AUTH_REFRESH_EXCLUDED_PATHS.has(schemaPath)) {
+      return request;
+    }
+
+    const token = accessTokenProvider
+      ? await accessTokenProvider()
+      : inMemoryAuthToken;
+
+    if (token) {
+      request.headers.set(
+        'Authorization',
+        `Bearer ${token}`,
+      );
     }
 
     return request;

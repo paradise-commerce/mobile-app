@@ -1,22 +1,5 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { ProfileScreen } from '@/features/profile';
 
-export default function ProfileScreen() {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Профіль</Text>
-    </View>
-  );
+export default function ProfileRoute() {
+  return <ProfileScreen />;
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#fff',
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: '600',
-  },
-});

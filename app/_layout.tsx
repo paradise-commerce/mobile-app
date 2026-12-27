@@ -1,10 +1,16 @@
+import {
+  PersistQueryClientProvider,
+} from '@tanstack/react-query-persist-client';
 
-import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
-import { Stack }                      from 'expo-router';
-import { StatusBar }                  from 'expo-status-bar';
-import { useEffect, useState }        from 'react';
-import { SafeAreaProvider }           from 'react-native-safe-area-context';
-import * as SplashScreen              from 'expo-splash-screen';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+
+import {
+  SafeAreaProvider,
+} from 'react-native-safe-area-context';
+
+import * as SplashScreen from 'expo-splash-screen';
 
 import {
   useFonts,
@@ -15,10 +21,16 @@ import {
 } from '@expo-google-fonts/antonio';
 
 import {
-  hydrateAuthToken,
+  hydrateSession,
+  getCurrentSession,
+  subscribeSession,
+  ensureValidAccessToken,
+  setAccessTokenProvider,
   QUERY_CACHE_MAX_AGE,
+  QUERY_CACHE_BUSTER,
   queryClient,
   queryPersister,
+  shouldPersistQuery,
   subscribeFocusManager,
 } from '@/shared/api';
 
@@ -29,6 +41,8 @@ import {
 
 void SplashScreen.preventAutoHideAsync();
 
+setAccessTokenProvider(ensureValidAccessToken);
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     Antonio_400Regular,
@@ -37,15 +51,46 @@ export default function RootLayout() {
     Antonio_700Bold,
   });
 
-  const [isAuthReady, setIsAuthReady] = useState(false);
+  const [isAuthReady, setIsAuthReady] =
+    useState(false);
+
+  const [isAuthenticated, setIsAuthenticated] =
+    useState(() => getCurrentSession() !== null);
 
   const [onboardingCompleted, setOnboardingCompleted] =
     useState<boolean | null>(null);
 
   useEffect(() => {
-    hydrateAuthToken().finally(() => {
-      setIsAuthReady(true);
-    });
+    let active = true;
+
+    const unsubscribe = subscribeSession(
+      (session) => {
+        if (active) {
+          setIsAuthenticated(session !== null);
+        }
+      },
+    );
+
+    hydrateSession()
+      .catch(() => {
+        console.warn(
+          'Не вдалося відновити сесію.',
+        );
+      })
+      .finally(() => {
+        if (active) {
+          setIsAuthenticated(
+            getCurrentSession() !== null,
+          );
+
+          setIsAuthReady(true);
+        }
+      });
+
+    return () => {
+      active = false;
+      unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -55,11 +100,13 @@ export default function RootLayout() {
   useEffect(() => {
     let active = true;
 
-    const unsubscribe = subscribeOnboarding((completed) => {
-      if (active) {
-        setOnboardingCompleted(completed);
-      }
-    });
+    const unsubscribe = subscribeOnboarding(
+      (completed) => {
+        if (active) {
+          setOnboardingCompleted(completed);
+        }
+      },
+    );
 
     isOnboardingCompleted()
       .then((completed) => {
@@ -101,15 +148,29 @@ export default function RootLayout() {
         persistOptions={{
           persister: queryPersister,
           maxAge: QUERY_CACHE_MAX_AGE,
-          buster: '1.0.0',
+          buster: QUERY_CACHE_BUSTER,
+          dehydrateOptions: {
+            shouldDehydrateQuery: shouldPersistQuery,
+            shouldDehydrateMutation: () => false,
+          },
         }}
       >
         <StatusBar
-          style={onboardingCompleted ? 'auto' : 'light'}
+          style={
+            onboardingCompleted && isAuthenticated
+              ? 'auto'
+              : 'light'
+          }
         />
 
-        <Stack screenOptions={{ headerShown: false }}>
-          <Stack.Protected guard={onboardingCompleted === false}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+          }}
+        >
+          <Stack.Protected
+            guard={onboardingCompleted === false}
+          >
             <Stack.Screen
               name="onboarding"
               options={{
@@ -119,10 +180,31 @@ export default function RootLayout() {
             />
           </Stack.Protected>
 
-          <Stack.Protected guard={onboardingCompleted === true}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="+not-found" />
+          <Stack.Protected
+            guard={
+              onboardingCompleted === true &&
+              !isAuthenticated
+            }
+          >
+            <Stack.Screen
+              name="login"
+              options={{
+                gestureEnabled: false,
+                animation: 'none',
+              }}
+            />
           </Stack.Protected>
+
+          <Stack.Protected
+            guard={
+              onboardingCompleted === true &&
+              isAuthenticated
+            }
+          >
+            <Stack.Screen name="(tabs)" />
+          </Stack.Protected>
+
+          <Stack.Screen name="+not-found" />
         </Stack>
       </PersistQueryClientProvider>
     </SafeAreaProvider>

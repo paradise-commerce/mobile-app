@@ -1,12 +1,12 @@
 import { focusManager, QueryClient } from '@tanstack/react-query';
-import { AppState, Platform }        from 'react-native';
-import type { AppStateStatus }       from 'react-native';
+import { AppState, Platform } from 'react-native';
+import type { AppStateStatus } from 'react-native';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 1000 * 60,            // 1 minute
-      gcTime: 1000 * 60 * 60 * 24,     // 24 hours (aligned with queryPersister maxAge)
+      staleTime: 1000 * 60,
+      gcTime: 1000 * 60 * 60 * 24,
       retry: 1,
       refetchOnWindowFocus: true,
     },
@@ -16,6 +16,12 @@ export const queryClient = new QueryClient({
   },
 });
 
+export async function clearSessionQueryCache(): Promise<void> {
+  await queryClient.cancelQueries();
+
+  queryClient.clear();
+}
+
 function onAppStateChange(status: AppStateStatus): void {
   if (Platform.OS !== 'web') {
     focusManager.setFocused(status === 'active');
@@ -23,7 +29,10 @@ function onAppStateChange(status: AppStateStatus): void {
 }
 
 export function subscribeFocusManager(): () => void {
-  const subscription = AppState.addEventListener('change', onAppStateChange);
+  const subscription = AppState.addEventListener(
+    'change',
+    onAppStateChange,
+  );
 
   return () => {
     subscription.remove();
