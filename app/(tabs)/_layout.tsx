@@ -1,6 +1,5 @@
 import { Tabs }   from 'expo-router';
 import { TabBar } from '@/shared/components/TabBar';
-import { colors } from "@/shared/theme";
 
 const TABS = [
   { name: 'index',   title: 'Головна' },

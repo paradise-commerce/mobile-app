@@ -8,6 +8,7 @@ import { AccordionItem }            from '@/shared/components/AccordionItem';
 import { AppHeader }                from '@/shared/components/AppHeader';
 import { colors }                   from '@/shared/theme';
 import { CartIcon }                 from '@/shared/ui/icons';
+import { normalizeParam }           from '@/shared/utils';
 import { ProductActionsBar }        from '../components/ProductActionsBar';
 import { ProductImageGallery }      from '../components/ProductImageGallery';
 import { ProductInfo }              from '../components/ProductInfo';
@@ -21,18 +22,6 @@ import {
   Text,
   View,
 } from 'react-native';
-
-function normalizeParam(value?: string | string[]): string | null {
-  if (typeof value === 'string' && value.length > 0) {
-    return value;
-  }
-
-  if (Array.isArray(value) && value.length > 0 && value[0]) {
-    return value[0];
-  }
-
-  return null;
-}
 
 export function ProductDetailsPage() {
   const cart = useCart();

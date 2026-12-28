@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from 'react';
 import { Pressable, Text, View }    from 'react-native';
 import { colors }                   from '@/shared/theme';
-import { ArrowIcon }                from '@/shared/ui/icons/ArrowIcon';
+import { ArrowIcon }                from '@/shared/ui/icons';
 import { styles }                   from './AccordionItem.styles';
 
 export type AccordionItemProps = {

@@ -2,8 +2,7 @@ import { ReactNode }             from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { router }                from 'expo-router';
 import { colors }                from '@/shared/theme';
-import { BrandLogo }             from '@/shared/ui/icons';
-import { ArrowIcon }             from '@/shared/ui/icons/ArrowIcon';
+import { BrandLogo, ArrowIcon }  from '@/shared/ui/icons';
 import { styles }                from './AppHeader.styles';
 
 export type AppHeaderProps = {

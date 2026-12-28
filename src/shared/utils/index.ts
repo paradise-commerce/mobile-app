@@ -1,0 +1,1 @@
+export { normalizeParam } from './normalizeParam';

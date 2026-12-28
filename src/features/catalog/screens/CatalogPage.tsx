@@ -7,23 +7,12 @@ import { AppHeader }                from '@/shared/components/AppHeader';
 import { useDebounce }              from '@/shared/hooks';
 import { colors }                   from '@/shared/theme';
 import { CartIcon }                 from '@/shared/ui/icons';
+import { normalizeParam }           from '@/shared/utils';
 import { CatalogControls }          from '../components/CatalogControls';
 import { ProductsGrid }             from '../components/ProductsGrid';
 import { styles }                   from './CatalogPage.styles';
 
 const DEFAULT_PAGE_SIZE = 20;
-
-function normalizeParam(value?: string | string[]): string | null {
-  if (typeof value === 'string' && value.length > 0) {
-    return value;
-  }
-
-  if (Array.isArray(value) && value.length > 0 && value[0]) {
-    return value[0];
-  }
-
-  return null;
-}
 
 export function CatalogPage() {
   const insets = useSafeAreaInsets();

@@ -2,7 +2,7 @@ import { Pressable, Text, View } from 'react-native';
 import type { components }       from '@/shared/api/schema';
 import { ProductCard }           from '@/shared/components/ProductCard';
 import { colors }                from '@/shared/theme';
-import { ArrowIcon }             from '@/shared/ui/icons/ArrowIcon';
+import { ArrowIcon }             from '@/shared/ui/icons';
 import { styles }                from './BestSellersSection.styles';
 
 export type ProductListItemDto = components['schemas']['ProductListItemDto'];

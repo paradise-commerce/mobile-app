@@ -1,6 +1,5 @@
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { TAB_BAR_HEIGHT }    from './TabBar.styles';
-import { spacing }           from "@/shared/theme";
 
 const DEFAULT_EXTRA_SPACING = 8;
 
