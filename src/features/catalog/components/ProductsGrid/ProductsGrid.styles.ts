@@ -15,9 +15,6 @@ export const styles = StyleSheet.create({
   row: {
     gap: GRID_GAP,
   },
-  cell: {
-    flex: 1,
-  },
   stateContainer: {
     flex: 1,
     minHeight: 240,

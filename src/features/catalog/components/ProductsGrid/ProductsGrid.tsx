@@ -1,6 +1,5 @@
 import { useCallback }      from 'react';
 import type { components }  from '@/shared/api/schema';
-import { ProductCard }      from '@/shared/components/ProductCard';
 import { useTabBarInset }   from '@/shared/components/TabBar';
 import { colors, spacing }  from '@/shared/theme';
 import { GRID_GAP, styles } from './ProductsGrid.styles';
@@ -14,6 +13,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
+import { ProductGridItem } from "@/features/catalog/components/ProductsGrid/ProductGridItem";
 
 export type ProductListItemDto = components['schemas']['ProductListItemDto'];
 
@@ -50,37 +50,20 @@ export function ProductsGrid({
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<ProductListItemDto>) => {
-      const firstImage = item.colors[0]?.images[0] ?? null;
-      const title = item.title.en || item.title.uk;
-      const priceText = `${item.price.symbol}${item.price.amount}`;
-
       return (
-        <View style={[styles.cell, { maxWidth: cardWidth }]}>
-          <ProductCard
-            title={title}
-            priceText={priceText}
-            imageUrl={firstImage}
-            isFavorite={favoriteIds?.has(item.id)}
-            onPress={onProductPress ? () => onProductPress(item) : undefined}
-            onFavoritePress={
-              onFavoritePress ? () => onFavoritePress(item) : undefined
-            }
-          />
-        </View>
+        <ProductGridItem
+          item={item}
+          cardWidth={cardWidth}
+          isFavorite={favoriteIds?.has(item.id) ?? false}
+          onProductPress={onProductPress}
+          onFavoritePress={onFavoritePress}
+        />
       );
     },
     [cardWidth, favoriteIds, onFavoritePress, onProductPress],
   );
 
   const renderEmpty = () => {
-    if (isLoading) {
-      return (
-        <View style={styles.stateContainer}>
-          <ActivityIndicator size="large" color={colors.goldenYellow} />
-        </View>
-      );
-    }
-
     if (isError) {
       return (
         <View style={styles.stateContainer}>
@@ -109,6 +92,14 @@ export function ProductsGrid({
     );
   };
 
+  if (isLoading) {
+    return (
+      <View style={[styles.stateContainer, { paddingBottom: tabBarInset }]}>
+        <ActivityIndicator size="large" color={colors.goldenYellow} />
+      </View>
+    );
+  }
+
   return (
     <FlatList
       data={products}
@@ -126,6 +117,9 @@ export function ProductsGrid({
       refreshing={isRefetching}
       onRefresh={onRefresh}
       ListEmptyComponent={renderEmpty}
+      initialNumToRender={4}
+      maxToRenderPerBatch={2}
+      windowSize={5}
     />
   );
 }
