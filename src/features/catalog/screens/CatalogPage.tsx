@@ -1,15 +1,15 @@
 import { useEffect, useState }          from 'react';
 import { View }                         from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets }            from 'react-native-safe-area-context';
-import { $api, getApiErrorMessage }     from '@/shared/api';
-import { AppHeader }                    from '@/shared/components/AppHeader';
-import { useDebounce }                  from '@/shared/hooks';
-import { colors }                       from '@/shared/theme';
-import { CartIcon }                     from '@/shared/ui/icons';
-import { CatalogControls }              from './components/CatalogControls';
-import { ProductsGrid }                 from './components/ProductsGrid';
-import { styles }                       from './CatalogPage.styles';
+import { useSafeAreaInsets }        from 'react-native-safe-area-context';
+import { $api, getApiErrorMessage } from '@/shared/api';
+import { AppHeader }                from '@/shared/components/AppHeader';
+import { useDebounce }              from '@/shared/hooks';
+import { colors }                   from '@/shared/theme';
+import { CartIcon }                 from '@/shared/ui/icons';
+import { CatalogControls }          from '../components/CatalogControls';
+import { ProductsGrid }             from '../components/ProductsGrid';
+import { styles }                   from './CatalogPage.styles';
 
 const DEFAULT_PAGE_SIZE = 20;
 

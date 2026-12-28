@@ -13,18 +13,18 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useTabBarInset } from '@/shared/components/TabBar';
-import { colors } from '@/shared/theme';
+import { colors }         from '@/shared/theme';
 
-import { CartItem } from './components/CartItem';
-import { CartSummary } from './components/CartSummary';
-import { EmptyCart } from './components/EmptyCart';
-import { useCart } from './hooks/useCart';
+import { CartItem }    from '../components/CartItem';
+import { CartSummary } from '../components/CartSummary';
+import { EmptyCart }   from '../components/EmptyCart';
+import { useCart }     from '../hooks/useCart';
 
 import {
   removeCartItem,
   setCartQuantity,
   synchronizeCart,
-} from './cartStore';
+} from '../cartStore';
 
 import { styles } from './CartPage.styles';
 

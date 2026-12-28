@@ -1,18 +1,18 @@
-import { addToCart, useCart } from '@/features/cart';
-import { Alert } from 'react-native';
+import { addToCart, useCart }       from '@/features/cart';
+import { Alert }                    from 'react-native';
 import { useEffect, useMemo, useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets }            from 'react-native-safe-area-context';
-import { $api, getApiErrorMessage }     from '@/shared/api';
-import { AccordionItem }                from '@/shared/components/AccordionItem';
-import { AppHeader }                    from '@/shared/components/AppHeader';
-import { colors }                       from '@/shared/theme';
-import { CartIcon }                     from '@/shared/ui/icons';
-import { ProductActionsBar }            from './components/ProductActionsBar';
-import { ProductImageGallery }          from './components/ProductImageGallery';
-import { ProductInfo }                  from './components/ProductInfo';
-import { ProductVariantSelector }       from './components/ProductVariantSelector';
-import { styles }                       from './ProductDetailsPage.styles';
+import { useSafeAreaInsets }        from 'react-native-safe-area-context';
+import { $api, getApiErrorMessage } from '@/shared/api';
+import { AccordionItem }            from '@/shared/components/AccordionItem';
+import { AppHeader }                from '@/shared/components/AppHeader';
+import { colors }                   from '@/shared/theme';
+import { CartIcon }                 from '@/shared/ui/icons';
+import { ProductActionsBar }        from '../components/ProductActionsBar';
+import { ProductImageGallery }      from '../components/ProductImageGallery';
+import { ProductInfo }              from '../components/ProductInfo';
+import { ProductVariantSelector }   from '../components/ProductVariantSelector';
+import { styles }                   from './ProductDetailsPage.styles';
 
 import {
   ActivityIndicator,

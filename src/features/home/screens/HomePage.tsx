@@ -1,13 +1,13 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { router }                       from "expo-router";
-import { useSafeAreaInsets }            from 'react-native-safe-area-context';
-import { $api }                         from '@/shared/api';
-import { colors, spacing }              from '@/shared/theme';
-import { useTabBarInset }               from '@/shared/components/TabBar';
-import { HeroSection }                  from './components/HeroSection';
-import { CategoriesSection }            from './components/CategoriesSection';
-import { BestSellersSection }           from "./components/BestSellersSection";
-import { InspirationSection }           from "./components/InspirationSection";
+import { useSafeAreaInsets }  from 'react-native-safe-area-context';
+import { $api }               from '@/shared/api';
+import { colors, spacing }    from '@/shared/theme';
+import { useTabBarInset }     from '@/shared/components/TabBar';
+import { HeroSection }        from '../components/HeroSection';
+import { CategoriesSection }  from '../components/CategoriesSection';
+import { BestSellersSection } from "../components/BestSellersSection";
+import { InspirationSection } from "../components/InspirationSection";
 
 export function HomePage() {
   const tabBarInset = useTabBarInset();
