@@ -297,6 +297,20 @@ export default function RootLayout() {
                 presentation: 'transparentModal',
               }}
             />
+
+            <Stack.Screen
+              name="gift-card/index"
+              options={{
+                presentation: 'transparentModal',
+              }}
+            />
+
+            <Stack.Screen
+              name="gift-card/checkout"
+              options={{
+                presentation: 'transparentModal',
+              }}
+            />
           </Stack.Protected>
 
           <Stack.Protected
