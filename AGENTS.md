@@ -5,7 +5,7 @@
 ## AI Execution & Token Optimization Workflow
 
 - **Plan Before Coding:** Before creating or modifying any feature module (`src/features/<feature-name>/`) or route (`app/`), always begin with a concise text plan. List the files to be created or changed (screens/routes in `app/`, components, hooks, styles `*.styles.ts`, shared utilities/types in `src/shared/`) with a single-line summary of each file's responsibility. **Do not generate code until the user explicitly approves the plan.**
-- **Single-Pass Generation:** Once the plan is approved, generate all planned files, wire up the routes/components, and update the relevant `docs/*.md` file(s) (and `AGENTS.md` if core rules change) in a single continuous execution cycle without mid-task pauses.
+- **Single-Pass Generation:** Once the plan is approved, generate all planned files, wire up the routes/components, and update the relevant `docs/*.md` file(s) and `README.md` (and `AGENTS.md` if core rules change) in a single continuous execution cycle without mid-task pauses.
 - **Concise Completion Summary:** After generating the code, output only a brief bulleted list of created/modified files and key reminders (e.g., pending `pnpm generate:api`, type-check, or manual verification steps). Do not write line-by-line code explanations unless explicitly requested.
 
 ## Project Overview
@@ -26,6 +26,7 @@ To keep context minimal, detailed project documentation lives in `docs/`. **Read
 
 - **Consult Before Editing:** Before implementing a feature, changing UI theme values, modifying API integration, or touching local setup, read the corresponding file in `docs/` instead of guessing conventions.
 - **Self-Updating Documentation:** Update the appropriate file in `docs/` whenever architectural decisions change, new libraries/integrations are introduced, theme tokens change, or development workflow changes. Update `AGENTS.md` only for agent behavior rules or top-level instructions.
+- **Keeping `README.md` Up to Date:** Always update [`README.md`](README.md) whenever a new feature module (`src/features/`), route (`app/`), technology/dependency, setup step, or major client-side behavior is introduced or changed.
 - **Tracking Implemented Features:** Do not list planned or hypothetical features as completed. Whenever a feature or module is implemented or materially changed, document its actual behavior, domain rules, and folder structure inside [`docs/implemented-features.md`](docs/implemented-features.md).
 
 ## Code Style & Formatting
