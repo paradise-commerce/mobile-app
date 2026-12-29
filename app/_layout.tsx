@@ -1,11 +1,13 @@
-import { synchronizeCart } from '@/features/cart';
+import { useEffect, useState }        from 'react';
+import { AppState }                   from 'react-native';
+import { Stack }                      from 'expo-router';
+import { StatusBar }                  from 'expo-status-bar';
+import { SafeAreaProvider }           from 'react-native-safe-area-context';
+import * as SplashScreen              from 'expo-splash-screen';
+import * as SystemUI                  from 'expo-system-ui';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
-import { AppState } from 'react-native';
-import { SafeAreaProvider } from 'react-native-safe-area-context';
-import * as SplashScreen from 'expo-splash-screen';
+import { colors }                     from '@/shared/theme';
+import { synchronizeCart }            from '@/features/cart';
 
 import {
   useFonts,
@@ -38,9 +40,8 @@ import {
   subscribeOnboarding,
 } from '@/features/onboarding';
 
-import { colors } from '@/shared/theme';
-
 void SplashScreen.preventAutoHideAsync();
+void SystemUI.setBackgroundColorAsync(colors.deepBlack);
 
 setAccessTokenProvider(ensureValidAccessToken);
 
@@ -271,7 +272,7 @@ export default function RootLayout() {
           }}
         >
           <Stack.Protected
-            guard={onboardingCompleted === false}
+            guard={!onboardingCompleted}
           >
             <Stack.Screen
               name="onboarding"
@@ -284,18 +285,23 @@ export default function RootLayout() {
 
           <Stack.Protected
             guard={
-              onboardingCompleted === true &&
+              onboardingCompleted &&
               canAccessShop
             }
           >
             <Stack.Screen name="(tabs)" />
 
-            <Stack.Screen name="product/[idOrSlug]" />
+            <Stack.Screen
+              name="product/[idOrSlug]"
+              options={{
+                presentation: 'transparentModal',
+              }}
+            />
           </Stack.Protected>
 
           <Stack.Protected
             guard={
-              onboardingCompleted === true &&
+              onboardingCompleted &&
               !isAuthenticated
             }
           >
