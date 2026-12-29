@@ -3,6 +3,7 @@ import type { components }  from '@/shared/api/schema';
 import { useTabBarInset }   from '@/shared/components/TabBar';
 import { colors, spacing }  from '@/shared/theme';
 import { GRID_GAP, styles } from './ProductsGrid.styles';
+import { ProductGridItem }  from "./components/ProductGridItem";
 
 import {
   ActivityIndicator,
@@ -12,8 +13,7 @@ import {
   Text,
   useWindowDimensions,
   View,
-} from 'react-native';
-import { ProductGridItem } from "@/features/catalog/components/ProductsGrid/ProductGridItem";
+}  from 'react-native';
 
 export type ProductListItemDto = components['schemas']['ProductListItemDto'];
 

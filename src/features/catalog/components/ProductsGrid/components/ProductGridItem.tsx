@@ -1,7 +1,7 @@
 import { memo, useCallback }       from "react";
 import { View }                    from "react-native";
 import { ProductCard }             from "@/shared/components/ProductCard";
-import type { ProductListItemDto } from "./ProductsGrid";
+import type { ProductListItemDto } from "../ProductsGrid";
 
 export const ProductGridItem = memo(function ProductGridItem({
   item,

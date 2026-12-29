@@ -27,9 +27,12 @@ Every page/feature module inside `src/features/<feature-name>/` follows a consis
 
 ```text
 src/features/<feature-name>/
-├── index.ts                        # Public barrel export (e.g. export { CatalogPage } from './CatalogPage')
-├── <Feature>Page.tsx               # Page container: safe area, route params, API queries, local state, callbacks
-├── <Feature>Page.styles.ts         # Optional extracted page-level styles
+├── index.ts                        # Public barrel export (e.g. export { CatalogPage } from './screens/CatalogPage')
+├── screens/                        # Page/screen containers and their styles
+│   ├── <Feature>Page.tsx           # Page container: safe area, route params, API queries, local state, callbacks
+│   └── <Feature>Page.styles.ts     # Extracted page-level styles
+├── hooks/                          # Feature-specific hooks (e.g. form hooks)
+├── validation/                     # Feature-specific client-side form validation
 ├── assets/                         # Optional feature-specific static assets
 └── components/
     └── <SectionName>/
