@@ -1,22 +1,16 @@
-import { useMemo }         from 'react';
-import type { components } from '@/shared/api/schema';
-import { colors }          from '@/shared/theme';
-import { styles }          from './CatalogControls.styles';
+import { colors }                          from '@/shared/theme';
+import { FilterIcon, SearchIcon }          from '@/shared/ui/icons';
+import { styles }                          from './CatalogControls.styles';
+import { CategoryChips, type CategoryDto } from './components/CategoryChips';
 
 import {
   Pressable,
-  ScrollView,
   Text,
   TextInput,
   View,
 } from 'react-native';
 
-import {
-  FilterIcon,
-  SearchIcon
-} from '@/shared/ui/icons';
-
-export type CategoryDto = components['schemas']['CategoryDto'];
+export type { CategoryDto };
 
 export type CatalogControlsProps = {
   searchQuery: string;
@@ -32,22 +26,12 @@ export type CatalogControlsProps = {
 export function CatalogControls({
   searchQuery,
   onSearchChange,
-  categories = [],
+  categories,
   selectedCategorySlug,
   onCategorySelect,
   totalCount,
   onFilterPress
 }: CatalogControlsProps) {
-  const sortedCategories = useMemo(
-    () =>
-      [...categories].sort(
-        (a, b) => Number(a.sortOrder) - Number(b.sortOrder),
-      ),
-    [categories],
-  );
-
-  const isAllSelected = selectedCategorySlug === null;
-
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
@@ -65,54 +49,11 @@ export function CatalogControls({
         />
       </View>
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        style={styles.chipsScroll}
-        contentContainerStyle={styles.chipsContent}
-      >
-        <Pressable
-          onPress={() => onCategorySelect(null)}
-          style={({ pressed }) => [
-            styles.chip,
-            pressed && styles.chipPressed,
-          ]}
-        >
-          <Text
-            style={[
-              styles.chipLabel,
-              isAllSelected && styles.chipLabelActive,
-            ]}
-          >
-            {isAllSelected ? '[ ALL ]' : 'ALL'}
-          </Text>
-        </Pressable>
-
-        {sortedCategories.map((category) => {
-          const isSelected = selectedCategorySlug === category.slug;
-          const label = category.name.en || category.name.uk;
-
-          return (
-            <Pressable
-              key={category.id}
-              onPress={() => onCategorySelect(category.slug)}
-              style={({ pressed }) => [
-                styles.chip,
-                pressed && styles.chipPressed,
-              ]}
-            >
-              <Text
-                style={[
-                  styles.chipLabel,
-                  isSelected && styles.chipLabelActive,
-                ]}
-              >
-                {isSelected ? `[ ${label} ]` : label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </ScrollView>
+      <CategoryChips
+        categories={categories}
+        selectedCategorySlug={selectedCategorySlug}
+        onCategorySelect={onCategorySelect}
+      />
 
       <View style={styles.metaRow}>
         <Text style={styles.countText}>{`${totalCount} PRODUCTS`}</Text>

@@ -1,35 +1,37 @@
-import { useCallback, useEffect, useState } from 'react';
-import { View }                             from 'react-native';
-import { router, useLocalSearchParams }     from 'expo-router';
-import { useSafeAreaInsets }                from 'react-native-safe-area-context';
-import { $api, getApiErrorMessage }         from '@/shared/api';
-import { AppHeader }                        from '@/shared/components/AppHeader';
-import { useDebounce }                      from '@/shared/hooks';
-import { colors }                           from '@/shared/theme';
-import { CartIcon }                         from '@/shared/ui/icons';
-import { normalizeParam }                   from '@/shared/utils';
-import { CatalogControls }                  from '../components/CatalogControls';
-import { ProductsGrid }                     from '../components/ProductsGrid';
-import { styles }                           from './CatalogPage.styles';
+import { View }                         from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useSafeAreaInsets }            from 'react-native-safe-area-context';
+import { $api, getApiErrorMessage }     from '@/shared/api';
+import { AppHeader }                    from '@/shared/components/AppHeader';
+import { useDebounce }                  from '@/shared/hooks';
+import { colors }                       from '@/shared/theme';
+import { CartIcon }                     from '@/shared/ui/icons';
+import { normalizeParam }               from '@/shared/utils';
+import { CatalogControls }              from '../components/CatalogControls';
+import { ProductsGrid }                 from '../components/ProductsGrid';
+import { styles }                       from './CatalogPage.styles';
+
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useState
+} from 'react';
 
 const DEFAULT_PAGE_SIZE = 20;
 
 export function CatalogPage() {
   const insets = useSafeAreaInsets();
-  const { categorySlug } = useLocalSearchParams<{
-    categorySlug?: string | string[];
-  }>();
 
+  const { categorySlug }  = useLocalSearchParams<{ categorySlug?: string | string[]; }>();
   const routeCategorySlug = normalizeParam(categorySlug);
 
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(
-    routeCategorySlug,
-  );
-  const [appliedCategorySlug, setAppliedCategorySlug] = useState<string | null>(
-    routeCategorySlug,
-  );
-  const [isManualRefreshing, setIsManualRefreshing] = useState(false);
+  const [searchQuery,          setSearchQuery]          = useState('');
+  const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(routeCategorySlug,);
+  const [appliedCategorySlug,  setAppliedCategorySlug]  = useState<string | null>(routeCategorySlug,);
+  const [isManualRefreshing,   setIsManualRefreshing]   = useState(false);
+
+  const debouncedSearch = useDebounce(searchQuery.trim(), 350);
 
   useEffect(() => {
     setSelectedCategorySlug(routeCategorySlug);
@@ -47,9 +49,9 @@ export function CatalogPage() {
     return () => cancelAnimationFrame(frameId);
   }, [selectedCategorySlug, appliedCategorySlug]);
 
-  const debouncedSearch = useDebounce(searchQuery.trim(), 350);
-
-  const { data: categories } = $api.useQuery('get', '/api/categories');
+  const {
+    data: categories
+  } = $api.useQuery('get', '/api/categories');
 
   const {
     data: productsResponse,
@@ -64,32 +66,47 @@ export function CatalogPage() {
         Page: 1,
         PageSize: DEFAULT_PAGE_SIZE,
         ...(appliedCategorySlug ? { CategorySlug: appliedCategorySlug } : {}),
-        ...(debouncedSearch ? { Search: debouncedSearch } : {}),
+        ...(debouncedSearch     ? { Search: debouncedSearch }           : {}),
       },
     },
   });
 
   const isSwitchingCategory = selectedCategorySlug !== appliedCategorySlug;
-  const isGridLoading =
-    isSwitchingCategory || isLoading || (isFetching && !isManualRefreshing);
+  const isBackgroundFetching = isFetching && !isManualRefreshing;
 
-  const products = productsResponse?.items ?? [];
-  const totalCount = Number(productsResponse?.totalCount ?? products.length);
+  const isGridLoading = isSwitchingCategory || isLoading || isBackgroundFetching;
 
-  const handleRefresh = async () => {
+  const products = useMemo(
+    () => productsResponse?.items ?? [],
+    [productsResponse?.items],
+  );
+  
+  const totalCount = Number(
+    productsResponse?.totalCount
+      ?? products.length
+  );
+
+  const errorMessage = useMemo(
+    () => (isError ? getApiErrorMessage(error) : undefined),
+    [isError, error],
+  );
+
+  const handleRefresh = useCallback(() => {
     setIsManualRefreshing(true);
-    try {
-      await refetch();
-    } finally {
+    void refetch().finally(() => {
       setIsManualRefreshing(false);
-    }
-  };
+    });
+  }, [refetch]);
 
-  const handleCartPress = () => {
+  const handleRetry = useCallback(() => {
+    void refetch();
+  }, [refetch]);
+
+  const handleCartPress = useCallback(() => {
     router.push('/cart');
-  };
+  }, []);
 
-  const handleFilterPress = () => {};
+  const handleFilterPress = useCallback(() => {}, []);
 
   const handleProductPress = useCallback((product: { id: string; slug: string }) => {
     router.push({
@@ -123,14 +140,10 @@ export function CatalogPage() {
         products={products}
         isLoading={isGridLoading}
         isError={isError}
-        errorMessage={isError ? getApiErrorMessage(error) : undefined}
+        errorMessage={errorMessage}
         isRefetching={isManualRefreshing}
-        onRefresh={() => {
-          void handleRefresh();
-        }}
-        onRetry={() => {
-          void refetch();
-        }}
+        onRefresh={handleRefresh}
+        onRetry={handleRetry}
         onProductPress={handleProductPress}
       />
     </View>

@@ -1,9 +1,9 @@
-import { useCallback }      from 'react';
-import type { components }  from '@/shared/api/schema';
-import { ProductCard }      from '@/shared/components/ProductCard';
-import { useTabBarInset }   from '@/shared/components/TabBar';
-import { colors, spacing }  from '@/shared/theme';
-import { GRID_GAP, styles } from './ProductsGrid.styles';
+import { memo, useCallback } from 'react';
+import type { components }   from '@/shared/api/schema';
+import { ProductCard }       from '@/shared/components/ProductCard';
+import { useTabBarInset }    from '@/shared/components/TabBar';
+import { colors, spacing }   from '@/shared/theme';
+import { GRID_GAP, styles }  from './ProductsGrid.styles';
 
 import {
   ActivityIndicator,
@@ -30,7 +30,9 @@ export type ProductsGridProps = {
   onFavoritePress?: (product: ProductListItemDto) => void;
 };
 
-export function ProductsGrid({
+const keyExtractor = (item: ProductListItemDto) => item.id;
+
+export const ProductsGrid = memo(function ProductsGrid({
   products = [],
   isLoading = false,
   isError = false,
@@ -63,7 +65,7 @@ export function ProductsGrid({
     [cardWidth, favoriteIds, onFavoritePress, onProductPress],
   );
 
-  const renderEmpty = () => {
+  const renderEmpty = useCallback(() => {
     if (isError) {
       return (
         <View style={styles.stateContainer}>
@@ -90,7 +92,7 @@ export function ProductsGrid({
         <Text style={styles.stateText}>NO PRODUCTS FOUND</Text>
       </View>
     );
-  };
+  }, [errorMessage, isError, onRetry]);
 
   if (isLoading) {
     return (
@@ -103,7 +105,7 @@ export function ProductsGrid({
   return (
     <FlatList
       data={products}
-      keyExtractor={(item) => item.id}
+      keyExtractor={keyExtractor}
       renderItem={renderItem}
       numColumns={2}
       style={styles.list}
@@ -122,4 +124,4 @@ export function ProductsGrid({
       windowSize={5}
     />
   );
-}
+});
