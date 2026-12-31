@@ -1,47 +1,47 @@
-import { useState }  from 'react';
-import { colors }    from '@/shared/theme';
-import { HeartIcon } from '@/shared/ui/icons/HeartIcon';
-import { styles }    from './ProductCard.styles';
+import { memo, useCallback, useState }  from 'react';
+import { Image, Pressable, Text, View } from 'react-native';
+import type { components }              from '@/shared/api/schema';
+import { colors }                       from '@/shared/theme';
+import { HeartIcon }                    from '@/shared/ui/icons/HeartIcon';
+import { styles }                       from './ProductCard.styles';
 
-import {
-  Image,
-  ImageSourcePropType,
-  Pressable,
-  Text,
-  View
-} from 'react-native';
+export type ProductListItemDto = components['schemas']['ProductListItemDto'];
 
 export type ProductCardProps = {
-  title: string;
-  priceText: string;
-  imageUrl?: string | null;
-  imageSource?: ImageSourcePropType;
+  product: ProductListItemDto;
   isFavorite?: boolean;
-  onPress?: () => void;
-  onFavoritePress?: () => void;
+  onPress?: (product: ProductListItemDto) => void;
+  onFavoritePress?: (product: ProductListItemDto) => void;
 };
 
-export function ProductCard({
-  title,
-  priceText,
-  imageUrl,
-  imageSource,
+export const ProductCard = memo(function ProductCard({
+  product,
   isFavorite = false,
   onPress,
   onFavoritePress,
 }: ProductCardProps) {
   const [hasError, setHasError] = useState(false);
 
-  const source =
-    imageSource ?? (imageUrl && !hasError ? { uri: imageUrl } : undefined);
+  const handlePress = useCallback(() => {
+    onPress?.(product);
+  }, [onPress, product]);
+
+  const handleFavoritePress = useCallback(() => {
+    onFavoritePress?.(product);
+  }, [onFavoritePress, product]);
+
+  const firstImage = product.colors[0]?.images[0] ?? null;
+  const title = product.title.en || product.title.uk;
+  const priceText = `${product.price.symbol}${product.price.amount}`;
+  const source = firstImage && !hasError ? { uri: firstImage } : undefined;
 
   return (
     <Pressable
-      onPress={onPress}
+      onPress={onPress ? handlePress : undefined}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
       <Pressable
-        onPress={onFavoritePress}
+        onPress={onFavoritePress ? handleFavoritePress : undefined}
         hitSlop={8}
         style={styles.favoriteButton}
       >
@@ -74,4 +74,4 @@ export function ProductCard({
       </View>
     </Pressable>
   );
-}
+});

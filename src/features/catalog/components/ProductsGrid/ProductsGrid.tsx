@@ -1,9 +1,9 @@
 import { useCallback }      from 'react';
 import type { components }  from '@/shared/api/schema';
+import { ProductCard }      from '@/shared/components/ProductCard';
 import { useTabBarInset }   from '@/shared/components/TabBar';
 import { colors, spacing }  from '@/shared/theme';
 import { GRID_GAP, styles } from './ProductsGrid.styles';
-import { ProductGridItem }  from "./components/ProductGridItem";
 
 import {
   ActivityIndicator,
@@ -42,22 +42,22 @@ export function ProductsGrid({
   onProductPress,
   onFavoritePress,
 }: ProductsGridProps) {
-  const { width: screenWidth } = useWindowDimensions();
   const tabBarInset = useTabBarInset();
-
-  const cardWidth =
-    (screenWidth - spacing.screenHorizontal * 2 - GRID_GAP) / 2;
+  const { width: screenWidth } = useWindowDimensions();
+  const cardMargins = spacing.screenHorizontal * 2 + GRID_GAP
+  const cardWidth = (screenWidth - cardMargins) / 2;
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<ProductListItemDto>) => {
       return (
-        <ProductGridItem
-          item={item}
-          cardWidth={cardWidth}
-          isFavorite={favoriteIds?.has(item.id) ?? false}
-          onProductPress={onProductPress}
-          onFavoritePress={onFavoritePress}
-        />
+        <View style={{ flex: 1, maxWidth: cardWidth }}>
+          <ProductCard
+            product={item}
+            isFavorite={favoriteIds?.has(item.id) ?? false}
+            onPress={onProductPress}
+            onFavoritePress={onFavoritePress}
+          />
+        </View>
       );
     },
     [cardWidth, favoriteIds, onFavoritePress, onProductPress],

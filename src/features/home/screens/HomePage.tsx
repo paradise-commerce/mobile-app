@@ -1,13 +1,14 @@
+import { useCallback }                  from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { router }                       from "expo-router";
-import { useSafeAreaInsets }  from 'react-native-safe-area-context';
-import { $api }               from '@/shared/api';
-import { colors, spacing }    from '@/shared/theme';
-import { useTabBarInset }     from '@/shared/components/TabBar';
-import { HeroSection }        from '../components/HeroSection';
-import { CategoriesSection }  from '../components/CategoriesSection';
-import { BestSellersSection } from "../components/BestSellersSection";
-import { InspirationSection } from "../components/InspirationSection";
+import { useSafeAreaInsets }            from 'react-native-safe-area-context';
+import { $api }                         from '@/shared/api';
+import { colors, spacing }              from '@/shared/theme';
+import { useTabBarInset }               from '@/shared/components/TabBar';
+import { HeroSection }                  from '../components/HeroSection';
+import { CategoriesSection }            from '../components/CategoriesSection';
+import { BestSellersSection }           from "../components/BestSellersSection";
+import { InspirationSection }           from "../components/InspirationSection";
 
 export function HomePage() {
   const tabBarInset = useTabBarInset();
@@ -26,6 +27,13 @@ export function HomePage() {
     'get', '/api/catalog/products/best-sellers', {
     params: { query: { limit: 2 } }
   });
+
+  const handleProductPress = useCallback((product: { id: string; slug: string }) => {
+    router.push({
+      pathname: '/product/[idOrSlug]',
+      params: { idOrSlug: product.slug || product.id },
+    });
+  }, []);
 
   return (
     <View style={styles.screen}>
@@ -51,10 +59,7 @@ export function HomePage() {
 
         <BestSellersSection
           products={bestSellers}
-          onProductPress={(product) => router.push({
-            pathname: '/product/[idOrSlug]',
-            params: { idOrSlug: product.slug || product.id },
-          })}
+          onProductPress={handleProductPress}
         />
         <InspirationSection />
       </ScrollView>

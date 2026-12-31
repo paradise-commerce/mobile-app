@@ -47,25 +47,15 @@ export function BestSellersSection({
       </View>
 
       <View style={styles.row}>
-        {visibleProducts.map((product) => {
-          const firstImage = product.colors[0]?.images[0] ?? null;
-          const title = product.title.en || product.title.uk;
-          const priceText = `${product.price.symbol}${product.price.amount}`;
-
-          return (
-            <ProductCard
-              key={product.id}
-              title={title}
-              priceText={priceText}
-              imageUrl={firstImage}
-              isFavorite={favoriteIds?.has(product.id)}
-              onPress={onProductPress ? () => onProductPress(product) : undefined}
-              onFavoritePress={
-                onFavoritePress ? () => onFavoritePress(product) : undefined
-              }
-            />
-          );
-        })}
+        {visibleProducts.map((product) => (
+          <ProductCard
+            key={product.id}
+            product={product}
+            isFavorite={favoriteIds?.has(product.id)}
+            onPress={onProductPress}
+            onFavoritePress={onFavoritePress}
+          />
+        ))}
 
         {visibleProducts.length === 1 ? <View style={styles.spacer} /> : null}
       </View>
