@@ -1,3 +1,4 @@
+import { memo }           from 'react';
 import { View }           from 'react-native';
 import { components }     from '@/shared/api/schema';
 import { BrandLogo }      from '@/shared/ui/icons';
@@ -13,7 +14,7 @@ export type HeroSectionProps = {
   isFavorite?: boolean;
 };
 
-export function HeroSection({
+export const HeroSection = memo(function HeroSection({
   drop,
   onFavoritePress,
   onNotificationPress
@@ -31,4 +32,4 @@ export function HeroSection({
       <HeroTitle releaseDateUtc={drop?.releaseDateUtc} />
     </View>
   );
-}
+});

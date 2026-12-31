@@ -1,4 +1,4 @@
-import { useMemo }                         from 'react';
+import { memo, useMemo }                   from 'react';
 import { ScrollView, useWindowDimensions } from 'react-native';
 import type { components }                 from '@/shared/api/schema';
 import { spacing }                         from '@/shared/theme';
@@ -13,7 +13,7 @@ export type CategoriesSectionProps = {
   onCategoryPress?: (category: CategoryDto) => void;
 };
 
-export function CategoriesSection({
+export const CategoriesSection = memo(function CategoriesSection({
   categories = [],
   onCategoryPress,
 }: CategoriesSectionProps) {
@@ -57,4 +57,4 @@ export function CategoriesSection({
       ))}
     </ScrollView>
   );
-}
+});

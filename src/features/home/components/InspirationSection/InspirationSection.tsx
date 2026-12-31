@@ -1,3 +1,4 @@
+import { memo }      from 'react';
 import { colors }    from '@/shared/theme';
 import { styles }    from './InspirationSection.styles';
 import { BrandLogo } from '@/shared/ui/icons/BrandLogo';
@@ -20,7 +21,7 @@ export type InspirationSectionProps = {
   onPress?: () => void;
 };
 
-export function InspirationSection({
+export const InspirationSection = memo(function InspirationSection({
   title = 'WEAR THE INSPIRATION',
   subtitle = 'Discover curated outfits and find your next favorite look.',
   buttonLabel = 'SEE NOW',
@@ -64,4 +65,4 @@ export function InspirationSection({
       </View>
     </View>
   );
-}
+});

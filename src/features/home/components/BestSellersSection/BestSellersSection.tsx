@@ -1,3 +1,4 @@
+import { memo }                  from 'react';
 import { Pressable, Text, View } from 'react-native';
 import type { components }       from '@/shared/api/schema';
 import { ProductCard }           from '@/shared/components/ProductCard';
@@ -15,7 +16,7 @@ export type BestSellersSectionProps = {
   onFavoritePress?: (product: ProductListItemDto) => void;
 };
 
-export function BestSellersSection({
+export const BestSellersSection = memo(function BestSellersSection({
   products = [],
   favoriteIds,
   onSeeAllPress,
@@ -61,4 +62,4 @@ export function BestSellersSection({
       </View>
     </View>
   );
-}
+});

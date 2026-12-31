@@ -28,11 +28,22 @@ export function HomePage() {
     params: { query: { limit: 2 } }
   });
 
+  const handleCategoryPress = useCallback((category: { slug: string }) => {
+    router.push({
+      pathname: '/catalog',
+      params: { categorySlug: category.slug },
+    });
+  }, []);
+
   const handleProductPress = useCallback((product: { id: string; slug: string }) => {
     router.push({
       pathname: '/product/[idOrSlug]',
       params: { idOrSlug: product.slug || product.id },
     });
+  }, []);
+
+  const handleInspirationPress = useCallback(() => {
+    router.push('/gift-card');
   }, []);
 
   return (
@@ -51,10 +62,7 @@ export function HomePage() {
 
         <CategoriesSection
           categories={homeCategories}
-          onCategoryPress={(category) => router.push({
-            pathname: '/catalog',
-            params: { categorySlug: category.slug }
-          })}
+          onCategoryPress={handleCategoryPress}
         />
 
         <BestSellersSection
