@@ -12,7 +12,7 @@
 - **Серверний стан та API:** TanStack Query (`@tanstack/react-query` `^5.108.7`) із персистенцією кешу (`@tanstack/react-query-persist-client`, `@tanstack/query-async-storage-persister`), `openapi-fetch` (`^0.17.0`), `openapi-react-query` (`^0.5.4`)
 - **Генерація типів:** `openapi-typescript` (`^7.13.0`) на основі OpenAPI-схеми бекенду
 - **Локальне сховище:** `expo-secure-store` (`~58.0.4`, токени авторизації та гостьові сесії), `@react-native-async-storage/async-storage` (`2.2.0`, персистентний кеш запитів, стан онбордингу та локальний кошик через абстракцію `KeyValueStorage`)
-- **UI, шрифти та графіка:** `@expo-google-fonts/antonio` (`^0.4.2`), `expo-font`, `react-native-svg` (`15.16.0`), `@expo/vector-icons` (`^15.1.1`), `react-native-safe-area-context`, `react-native-screens`, `expo-splash-screen`, `expo-system-ui`
+- **UI, шрифти та графіка:** `@expo-google-fonts/antonio` (`^0.4.2`), `@expo-google-fonts/roboto` (`^0.4.3`), `expo-font`, `react-native-svg` (`15.16.0`), `@expo/vector-icons` (`^15.1.1`), `react-native-safe-area-context`, `react-native-screens`, `expo-splash-screen`, `expo-system-ui`
 
 ---
 
@@ -58,7 +58,7 @@ mobile/
 │       └── utils/                    # Загальні утиліти (normalizeParam)
 ├── docs/                             # Детальна документація проєкту
 │   ├── architecture.md               # Архітектура, конвенції та правила API-контракту
-│   ├── design-system.md              # Кольори, типографіка Antonio та відступи
+│   ├── design-system.md              # Кольори, типографіка (Antonio, Roboto) та відступи
 │   ├── development.md                # Локальна розробка та мережеві правила
 │   └── implemented-features.md       # Детальний журнал реалізованих модулів
 ├── assets/                           # Зображення, іконки, шрифти

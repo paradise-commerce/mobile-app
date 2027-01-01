@@ -18,6 +18,11 @@ import {
 } from '@expo-google-fonts/antonio';
 
 import {
+  Roboto_400Regular,
+  Roboto_700Bold,
+} from '@expo-google-fonts/roboto';
+
+import {
   hydrateSession,
   getCurrentSession,
   subscribeSession,
@@ -51,6 +56,8 @@ export default function RootLayout() {
     Antonio_500Medium,
     Antonio_600SemiBold,
     Antonio_700Bold,
+    Roboto_400Regular,
+    Roboto_700Bold,
   });
 
   const [isAuthReady, setIsAuthReady] =
