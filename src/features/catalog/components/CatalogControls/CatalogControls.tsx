@@ -1,12 +1,12 @@
-import { colors }                          from '@/shared/theme';
-import { FilterIcon, SearchIcon }          from '@/shared/ui/icons';
-import { styles }                          from './CatalogControls.styles';
+import { SearchInput }                   from '@/shared/components/SearchInput';
+import { colors }                        from '@/shared/theme';
+import { FilterIcon }                    from '@/shared/ui/icons';
+import { styles }                        from './CatalogControls.styles';
 import { CategoryChips, type CategoryDto } from './components/CategoryChips';
 
 import {
   Pressable,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 
@@ -34,20 +34,10 @@ export function CatalogControls({
 }: CatalogControlsProps) {
   return (
     <View style={styles.container}>
-      <View style={styles.searchContainer}>
-        <SearchIcon size={26} color={colors.deepBlack} strokeWidth={1.8} />
-        <TextInput
-          value={searchQuery}
-          onChangeText={onSearchChange}
-          placeholder="Search PARADISE..."
-          placeholderTextColor={colors.deepBlack}
-          style={styles.searchInput}
-          returnKeyType="search"
-          autoCapitalize="none"
-          autoCorrect={false}
-          clearButtonMode="while-editing"
-        />
-      </View>
+      <SearchInput
+        value={searchQuery}
+        onChangeText={onSearchChange}
+      />
 
       <CategoryChips
         categories={categories}

@@ -8,23 +8,6 @@ export const styles = StyleSheet.create({
     paddingTop: 12,
     paddingBottom: 12,
   },
-  searchContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    height: 48,
-    paddingHorizontal: 14,
-    gap: 8,
-    borderRadius: 12,
-    backgroundColor: colors.warmCream,
-  },
-  searchInput: {
-    flex: 1,
-    ...typography.roboto4,
-    fontSize: 24,
-    color: colors.deepBlack,
-    paddingVertical: 0,
-    includeFontPadding: false,
-  },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',

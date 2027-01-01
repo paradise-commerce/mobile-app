@@ -23,10 +23,14 @@ const DEFAULT_PAGE_SIZE = 20;
 export function CatalogPage() {
   const insets = useSafeAreaInsets();
 
-  const { categorySlug }  = useLocalSearchParams<{ categorySlug?: string | string[]; }>();
+  const { categorySlug, search } = useLocalSearchParams<{
+    categorySlug?: string | string[];
+    search?: string | string[];
+  }>();
   const routeCategorySlug = normalizeParam(categorySlug);
+  const routeSearch       = normalizeParam(search);
 
-  const [searchQuery,          setSearchQuery]          = useState('');
+  const [searchQuery,          setSearchQuery]          = useState(routeSearch ?? '');
   const [selectedCategorySlug, setSelectedCategorySlug] = useState<string | null>(routeCategorySlug,);
   const [appliedCategorySlug,  setAppliedCategorySlug]  = useState<string | null>(routeCategorySlug,);
   const [isManualRefreshing,   setIsManualRefreshing]   = useState(false);
@@ -36,6 +40,12 @@ export function CatalogPage() {
   useEffect(() => {
     setSelectedCategorySlug(routeCategorySlug);
   }, [routeCategorySlug]);
+
+  useEffect(() => {
+    if (routeSearch !== null) {
+      setSearchQuery(routeSearch);
+    }
+  }, [routeSearch]);
 
   useEffect(() => {
     if (selectedCategorySlug === appliedCategorySlug) {

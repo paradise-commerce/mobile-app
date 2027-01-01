@@ -47,10 +47,11 @@ mobile/
 │   │   ├── home/                     # Головний екран (новий дроп, категорії)
 │   │   ├── onboarding/               # Вступні екрани та локальний прапорець завершення
 │   │   ├── product-details/          # Картка товару, галерея, вибір кольору/розміру
-│   │   └── profile/                  # Профіль користувача та гостьовий профіль
+│   │   ├── profile/                  # Профіль користувача та гостьовий профіль
+│   │   └── search/                   # Пошук, історія запитів, популярні категорії та тренди
 │   └── shared/                       # Спільний шар
 │       ├── api/                      # client, $api, queryClient, queryPersister, problemDetails, schema.d.ts, менеджери сесій (auth & guest)
-│       ├── components/               # Базові UI-компоненти (AppHeader, AccordionItem, ProductCard, TabBar)
+│       ├── components/               # Базові UI-компоненти (AppHeader, AccordionItem, ProductCard, SearchInput, TabBar)
 │       ├── hooks/                    # Загальні хуки (useDebounce)
 │       ├── storage/                  # Інтерфейс KeyValueStorage та реалізація appStorage (AsyncStorage)
 │       ├── theme/                    # Токени теми (colors, fonts/typography, spacing)
@@ -81,6 +82,7 @@ mobile/
 | **Product Details** | `src/features/product-details/` | Деталі товару (`/api/catalog/products/{idOrSlug}`), галерея, вибір кольору/розміру, акордеони опису та додавання в кошик. |
 | **Cart** | `src/features/cart/` | Тимчасовий локальний кошик у `appStorage` (ізольований за user ID або guest session ID), зміна кількості та видалення позицій. |
 | **Gift Card** | `src/features/gift-card/` | Двоекранний флоу вибору (`25$`, `50$`, `100$`, `CUSTOM`, тип доставки) та оформлення подарункової картки з чернеткою форми в пам'яті. |
+| **Search** | `src/features/search/` | Сторінка пошуку зі спільним `SearchInput`, локальною історією (`appStorage`), популярними категоріями (`/api/categories`) та блоком `TRENDING NOW` (`/api/catalog/products`). |
 
 > Детальніше про кожен модуль див. у [`docs/implemented-features.md`](docs/implemented-features.md).
 

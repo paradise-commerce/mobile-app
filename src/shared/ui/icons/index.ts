@@ -12,3 +12,4 @@ export { FilterIcon }      from './FilterIcon';
 export { SortIcon }        from './SortIcon';
 export { ArrowIcon }       from './ArrowIcon';
 export { GiftIcon }        from './GiftIcon';
+export { CloseIcon }       from './CloseIcon';

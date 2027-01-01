@@ -59,3 +59,11 @@
 - **Selection screen (`GIFT CARD`):** `GiftCardInfoSection` (headline, subtitle, empty image placeholder with `GiftIcon`), `GiftCardAmountSection` (`25$`, `50$`, `100$`, `CUSTOM` with conditional validated custom amount input), and `GiftCardDeliverySection` (`email` / `physical`, each row rendered by `components/DeliveryMethodOption.tsx`).
 - **Checkout screen (`GIFT CARD CHECKOUT`):** Summary card button displaying the selected amount and edition (navigates back to edit), `GiftCardCheckoutForm` (`RECIPIENT NAME`, `RECIPIENT EMAIL`, `DELIVERY DATE` dropdown with preset dates, `PERSONAL MESSAGE (OPTIONAL)`), `validation/giftCardValidation.ts`, and `hooks/useGiftCardCheckoutForm.ts` following the `auth` module form/validation pattern. Form field values are preserved in an in-memory session draft across `Selection ↔ Checkout` navigation and cleared automatically on successful submission (`resetForm()`) and when leaving the gift card flow (`clearGiftCardCheckoutDraft()` in `GiftCardSelectionPage` unmount cleanup).
 - Purchase submission is currently client-side only (shows confirmation `Alert`) until a backend gift card contract is available.
+
+## Search (`src/features/search/`)
+
+- Implemented `SearchPage` and connected it in `app/(tabs)/search.tsx`.
+- Extracted shared `SearchInput` (`src/shared/components/SearchInput/`) reused by both `CatalogControls` and `SearchSection`, and added `CloseIcon` (`src/shared/ui/icons/CloseIcon.tsx`).
+- `SearchPage` holds all state, API queries (`/api/categories` and `/api/catalog/products` with `Page: 1, PageSize: 2, SortBy: 'Newest'`), navigation to `/catalog` (passing `search` or `categorySlug`) and `/product/[idOrSlug]`, and local recent searches persistence via `appStorage` (`recentSearchesStorage.ts`, deduplicated, max 8 items, newest first).
+- Sections: default `AppHeader`, `SearchSection` (wrapping `SearchInput` and `RecentSearchesSection`, which returns `null` when empty), `PopularCategoriesSection` (up to 3 sorted categories displayed as `en || uk`), and `TrendingNowSection` (2-card row reusing `ProductCard`).
+- `CatalogPage` now also syncs the incoming `search` route param into `searchQuery` via `useEffect`.
