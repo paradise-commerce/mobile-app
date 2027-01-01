@@ -119,8 +119,13 @@ export function CatalogPage() {
     <View style={[styles.screen, { paddingTop: insets.top + 8 }]}>
       <AppHeader
         title="CATALOG"
+        leftIcon={null}
         rightIcon={
-          <CartIcon size={28} color={colors.warmCream} strokeWidth={1.8} />
+          <CartIcon
+            size={28}
+            color={colors.warmCream}
+            strokeWidth={1.8}
+          />
         }
         onRightPress={handleCartPress}
         rightAccessibilityLabel="Cart"

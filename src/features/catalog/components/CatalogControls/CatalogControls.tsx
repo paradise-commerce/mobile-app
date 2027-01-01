@@ -35,7 +35,7 @@ export function CatalogControls({
   return (
     <View style={styles.container}>
       <View style={styles.searchContainer}>
-        <SearchIcon size={18} color={colors.deepBlack} strokeWidth={1.8} />
+        <SearchIcon size={26} color={colors.deepBlack} strokeWidth={1.8} />
         <TextInput
           value={searchQuery}
           onChangeText={onSearchChange}
@@ -56,7 +56,7 @@ export function CatalogControls({
       />
 
       <View style={styles.metaRow}>
-        <Text style={styles.countText}>{`${totalCount} PRODUCTS`}</Text>
+        <Text style={styles.countText}>{`${totalCount} ITEMS`}</Text>
 
         <View style={styles.actions}>
           <Pressable
@@ -69,7 +69,7 @@ export function CatalogControls({
               pressed && styles.actionButtonPressed,
             ]}
           >
-            <FilterIcon size={32} color={colors.warmCream} strokeWidth={1.8} />
+            <FilterIcon size={32} color={colors.accent} strokeWidth={1} />
           </Pressable>
         </View>
       </View>
