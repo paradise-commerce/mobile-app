@@ -43,7 +43,7 @@ export function HomePage() {
   }, []);
 
   const handleInspirationPress = useCallback(() => {
-    router.push('/gift-card');
+    router.push('/catalog');
   }, []);
 
   return (
@@ -69,7 +69,7 @@ export function HomePage() {
           products={bestSellers}
           onProductPress={handleProductPress}
         />
-        <InspirationSection />
+        <InspirationSection onPress={handleInspirationPress} />
       </ScrollView>
     </View>
   );
